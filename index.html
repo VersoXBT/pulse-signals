@@ -12,19 +12,22 @@
   <meta property="og:title" content="Pulse Signals for Axiom">
   <meta property="og:description" content="Try 28 buy and sell effects on a simulated Pulse feed. No login or wallet needed.">
   <meta property="og:image" content="https://versoxbt.github.io/pulse-signals/demo/preview.png">
-  <meta property="og:image:alt" content="A simulated buy with the Cosmic whale animation on a Pulse card">
+  <meta property="og:image:alt" content="Simulated Pulse feed with launch markers and a Soft echo buy alert">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://versoxbt.github.io/pulse-signals/demo/preview.png">
   <meta name="theme-color" content="#090b13">
   <link rel="icon" href="extension/icons/brand.svg">
   <link rel="stylesheet" href="extension/signal.css">
-  <link rel="stylesheet" href="demo/demo.css">
-  <script defer src="extension/settings.js"></script>
+  <link rel="stylesheet" href="extension/cards.css">
+  <link rel="stylesheet" href="demo/demo.css?v=2">
+  <script defer src="extension/settings.js?v=2"></script>
   <script defer src="extension/messages.js"></script>
   <script defer src="extension/art.js"></script>
   <script defer src="extension/audio.js"></script>
   <script defer src="extension/badge.js"></script>
-  <script defer src="demo/demo.js"></script>
+  <script defer src="extension/quote-icons.js"></script>
+  <script defer src="demo/feed.js"></script>
+  <script defer src="demo/demo.js?v=2"></script>
 </head>
 <body>
   <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -38,6 +41,8 @@
     <symbol id="trend" viewBox="0 0 24 24"><path d="m3 17 7-7 4 4 7-8m-7 0h7v7"/></symbol>
     <symbol id="lock" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8 11l3 3 5-5"/></symbol>
     <symbol id="replay" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.6 8.6 0 1 1 .6 6"/></symbol>
+    <symbol id="pause-icon" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></symbol>
+    <symbol id="resume-icon" viewBox="0 0 24 24"><path d="M7 4v16l12-8Z" fill="currentColor"/></symbol>
   </svg>
   <header><nav>
     <a class="brand" href="./"><img src="extension/icons/brand.svg" alt="" width="34" height="34">Pulse Signals</a>
@@ -52,9 +57,22 @@
     </section>
     <div class="workspace">
       <section class="feed panel" aria-label="Simulated Pulse feed">
-        <div class="bar"><h2><svg><use href="#pulse"/></svg>Pulse preview</h2><span class="sim"><i></i>Simulated feed</span></div>
-        <div class="rows" id="rows"></div>
-        <div class="hint" id="result" role="status">Select a card to replay an alert. All trades here are fictional.</div>
+        <div class="bar">
+          <h2><svg><use href="#pulse"/></svg>Pulse feed</h2>
+          <span class="sim"><i></i><span id="feed-status">Simulated</span></span>
+          <button type="button" class="pause" id="pause" aria-label="Pause feed" title="Pause feed" aria-controls="rows">
+            <svg aria-hidden="true"><use href="#pause-icon"/></svg>
+          </button>
+        </div>
+        <div class="rows" id="rows" aria-live="off"></div>
+        <div class="hint">
+          <div class="legend" aria-label="Launch markers">
+            <span title="No repeats yet"><span data-apfx-mark="new" aria-hidden="true"><i></i></span>New</span>
+            <span title="The first launch after a repeat appears"><span data-apfx-mark="original" aria-hidden="true"><i></i></span>Original</span>
+            <span title="A repeat launch. Icons show the change in quote asset."><span data-apfx-mark="vamp" aria-hidden="true"><i></i></span>Vamp</span>
+          </div>
+          <span id="result">Select a card to try an alert.</span>
+        </div>
       </section>
       <section class="panel controls" aria-label="Alert controls">
         <div class="bar"><h2><svg><use href="#tune"/></svg>Try an alert</h2>
@@ -81,7 +99,7 @@
             <label for="duration">Duration <output for="duration" id="duration-value">2 s</output></label>
             <input id="duration" type="range" min="0.5" max="3" step="0.1" value="2">
           </div>
-          <button type="button" class="play" id="play"><svg><use href="#replay"/></svg><span>Replay buy alert</span></button>
+          <button type="button" class="play" id="play"><svg><use href="#replay"/></svg><span>Play buy alert</span></button>
         </div>
       </section>
     </div>

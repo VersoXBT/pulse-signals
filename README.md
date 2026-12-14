@@ -4,9 +4,9 @@ See buys and sells from wallets you follow directly on Axiom Pulse cards. Choose
 
 **[Try the interactive demo](https://versoxbt.github.io/pulse-signals/)** · **[Download the extension](https://github.com/VersoXBT/pulse-signals/releases/latest)** · [Privacy & security](PRIVACY.md)
 
-The demo uses fictional events. No extension, Axiom account or wallet is needed to try it.
+The demo cycles through fictional launches and trades. Watch a blue **N** turn into a gold star when a second token appears with the same post. The red sword marks the repeat, and the icons beside it show how the quote asset changed. Pause the feed to inspect a card or select a card to try an alert. No extension, Axiom account or wallet is needed.
 
-[![A simulated buy on a Pulse card with the Cosmic whale animation](https://versoxbt.github.io/pulse-signals/demo/preview.png)](https://versoxbt.github.io/pulse-signals/)
+[![Simulated Pulse feed with launch markers and a Soft echo buy alert](https://versoxbt.github.io/pulse-signals/demo/preview.png)](https://versoxbt.github.io/pulse-signals/)
 
 ## Install
 
@@ -24,7 +24,7 @@ Download the new public ZIP, inspect the changes, and replace the files **in the
 
 ## Controls
 
-- Each side has its own effect, duration from 0 to 3 seconds, and sound. Zero hides the visual. Choose whether to show the wallet emoji, name and trade amount. Live alerts respect reduced motion unless you opt into full animation.
+- Buys start with **Soft echo** and sells with **Bear slam**. Your saved choices take priority. Each side has its own effect, duration from 0 to 3 seconds, and sound. Zero hides the visual. Choose whether to show the wallet emoji, name and trade amount. Live alerts respect reduced motion unless you opt into full animation.
 - In the preview, drag the alert or the four-way arrow to move it. Drag the diagonal arrow to scale the alert and its animation together from 50% to 175%. The − and + buttons adjust the scale in 5% steps. Press Esc to cancel a drag. **Reset** above **Test on Pulse** restores the original position and 100% scale for the selected side only.
 - Position follows the space available on each card. Short rows limit magnification to keep the wallet label visible. At high zoom, parts of the artwork can extend past the edges and get clipped.
 - **Wallet List** shows the wallets tracked on the active Pulse chains. Keep Pulse open with alerts enabled. Search by name or address and uncheck a wallet to mute its buy and sell effects and sounds. This leaves your Axiom tracker unchanged. New wallets start enabled. **Enable all** restores all wallets on the displayed chains, including those hidden by search. Tests and migration alerts are independent of these checkboxes.

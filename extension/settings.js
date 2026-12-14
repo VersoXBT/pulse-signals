@@ -23,7 +23,7 @@ const PulseSettings = (() => {
   const illustrated = new Set([...effects.highlights, ...effects.vivid, ...effects.arcade, ...effects.fantasy]);
   // Identify the scripts actually executing. An unpacked popup can read new files
   // while getManifest() and the registered content scripts still belong to an older release.
-  const version = "1.12.0";
+  const version = "1.12.1";
   const sounds = {
     tone: {},
     aurora: { file: "aurora.mp3", group: "studio" },
@@ -83,7 +83,7 @@ const PulseSettings = (() => {
       const duration = stored[side + ".durationMs"];
       result[side] = {
         placement: placement(stored[side + ".placement"]),
-        effect: Object.values(effects).some(group => group.includes(effect)) ? effect : "rise",
+        effect: Object.values(effects).some(group => group.includes(effect)) ? effect : (side === "buy" ? "echo" : "bear"),
         soundPreset: preset === "custom" || Object.hasOwn(sounds, preset) ? preset : "auto",
         durationMs: Number.isFinite(duration) ? Math.min(3000, Math.max(0, Math.round(duration))) : 1650
       };
