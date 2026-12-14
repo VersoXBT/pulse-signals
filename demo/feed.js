@@ -170,9 +170,10 @@ function createDemoFeed(onTrade) {
   }).observe(rows);
   sync();
 
-  function ready() {
+  function ready(minimumTicks = 7) {
     awaitingPreview = false;
-    countdown = 7;
+    // Let a late automatic effect finish before the next row moves in.
+    countdown = Math.max(countdown, minimumTicks);
   }
 
   return {

@@ -130,7 +130,7 @@
       return;
     } finally {
       clearTimeout(pending);
-      if (!auto && ticket === serial) feed.ready();
+      if (ticket === serial) feed.ready(auto ? Math.ceil(seconds) + 1 : 7);
     }
     if (ticket !== serial || !token.row.isConnected) return;
     resetButton();
