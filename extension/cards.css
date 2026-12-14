@@ -1,0 +1,236 @@
+/* Highlight Axiom's own text without shifting the row or taking over clicks. */
+[data-pulse-token-address] [data-apfx-changed] {
+  color: #ffcd78 !important;
+  background: linear-gradient(transparent 45%, #ffa8301a 92%, #ffb638ab 92%) !important;
+  border-radius: 2px;
+}
+/* Mounted on the row, outside the image's clipping and hover layers. */
+[data-apfx-mark], [data-apfx-glow], [data-apfx-mark] *, [data-apfx-glow] * {
+  pointer-events: none !important;
+  user-select: none !important;
+  box-sizing: border-box !important;
+}
+[data-apfx-mark] {
+  position: absolute !important;
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  align-items: center !important;
+  direction: ltr !important;
+  gap: 1px !important;
+  top: 8px;
+  left: 8px;
+  z-index: 27 !important;
+}
+[data-apfx-mark] > i {
+  display: grid !important;
+  position: relative !important;
+  place-items: center !important;
+  width: 18px !important;
+  height: 18px !important;
+  border: 1px solid #ffc134 !important;
+  border-radius: 50% !important;
+  background: linear-gradient(160deg, #47320d, #160f07) !important;
+  box-shadow: 0 0 0 1px #0e101af5, 0 1px 3px #000b !important;
+}
+[data-apfx-mark] > i::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: linear-gradient(#fff7a4 10%, #ffda27 54%, #ffad15 100%);
+  clip-path: polygon(50% 1%, 65% 32%, 100% 37%, 75% 62%, 81% 97%, 50% 80%, 19% 97%, 25% 62%, 0 37%, 35% 32%);
+}
+[data-apfx-mark="new"] > i, [data-apfx-mark] > i[data-apfx-front] {
+  border-color: #459aff !important;
+  background: linear-gradient(155deg, #163470, #08132e) !important;
+}
+/* Draw the N as a glyph so its size is independent of the site's font. */
+[data-apfx-mark="new"] > i::before, [data-apfx-mark] > i[data-apfx-front]::before {
+  width: 10px;
+  height: 11px;
+  background: linear-gradient(165deg, #8ee6ff, #4da8ff 54%, #3c72ff);
+  clip-path: polygon(0 100%, 0 0, 25% 0, 74% 59%, 74% 0, 100% 0, 100% 100%, 75% 100%, 26% 41%, 26% 100%);
+}
+/* True back-to-back faces. Only the live N → star transition creates a front. */
+[data-apfx-mark] > i[data-apfx-front] {
+  position: absolute !important;
+  inset: 0;
+  transform: rotateY(180deg) translateZ(1px);
+}
+[data-apfx-mark]:not([data-apfx-mark="original"]) > i[data-apfx-front] { display: none !important; }
+[data-apfx-mark="original"][data-apfx-flip] {
+  --apfx-flip-time: 2s;
+  transform-style: preserve-3d;
+  animation: apfx-coin-turn var(--apfx-flip-time) linear;
+}
+[data-apfx-mark="original"][data-apfx-flip] > i {
+  backface-visibility: hidden;
+}
+[data-apfx-mark="original"][data-apfx-flip] > i:first-child {
+  transform: translateZ(1px);
+}
+/* A fine metallic edge keeps the coin visible when both faces are edge-on. */
+[data-apfx-mark="original"][data-apfx-flip]::before {
+  content: "";
+  position: absolute;
+  inset: 0 8px;
+  background: linear-gradient(#fff0aa, #ffc044 28%, #fff8cc 42%, #cc7616 77%, #ffe994);
+  transform: rotateY(90deg);
+}
+[data-apfx-mark="original"][data-apfx-flip] > i:first-child::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 1px solid #ffdb68;
+  border-radius: 50%;
+  box-shadow: 0 0 5px #ffae18, inset 0 0 4px #ffbf32;
+  opacity: 0;
+  animation: apfx-gold-wave var(--apfx-flip-time) ease-out;
+}
+[data-apfx-mark="original"][data-apfx-flip]::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 10px;
+  height: 10px;
+  background: #fffdeb;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  opacity: 0;
+  animation: apfx-gold-glint var(--apfx-flip-time) ease-in-out;
+}
+@keyframes apfx-coin-turn {
+  0%   { transform: perspective(90px) rotateZ(0deg) rotateY(-180deg) scale(1); animation-timing-function: ease-out; }
+  10%  { transform: perspective(90px) rotateZ(-10deg) rotateY(-196deg) scale(.92); animation-timing-function: ease-in; }
+  28%  { transform: perspective(90px) rotateZ(-5deg) rotateY(-90deg) scale(1.3); animation-timing-function: ease-out; }
+  44%  { transform: perspective(90px) rotateZ(6deg) rotateY(16deg) scale(1.44); animation-timing-function: ease-in-out; }
+  63%  { transform: perspective(90px) rotateZ(-3deg) rotateY(-7deg) scale(1.06); animation-timing-function: ease-in-out; }
+  77%  { transform: perspective(90px) rotateZ(0deg) rotateY(0deg) scale(1.16); animation-timing-function: ease-in-out; }
+  100% { transform: perspective(90px) rotateZ(0deg) rotateY(0deg) scale(1); }
+}
+@keyframes apfx-gold-wave {
+  0%, 37% { opacity: 0; transform: scale(.88); }
+  43% { opacity: .94; transform: scale(1); }
+  78%, 100% { opacity: 0; transform: scale(1.85); }
+}
+@keyframes apfx-gold-glint {
+  0%, 46% { opacity: 0; transform: translateZ(2px) rotate(-35deg) scale(0); }
+  58% { opacity: 1; transform: translateZ(2px) rotate(0deg) scale(1.14); }
+  84%, 100% { opacity: 0; transform: translateZ(2px) rotate(55deg) scale(0); }
+}
+[data-apfx-mark="vamp"] > i {
+  border-color: #ff495b !important;
+  background: linear-gradient(155deg, #541626, #1d0a12) !important;
+}
+[data-apfx-mark="vamp"] > i::before {
+  width: 12px;
+  height: 16px;
+  transform: rotate(45deg);
+  background: linear-gradient(90deg, #ff4658 0 35%, #ffc0c1 35% 50%, #ff4d61 50% 100%);
+  clip-path: polygon(50% 0, 68% 18%, 68% 61%, 94% 58%, 94% 72%, 59% 74%, 59% 88%, 65% 88%, 65% 100%, 35% 100%, 35% 88%, 41% 88%, 41% 74%, 6% 72%, 6% 58%, 32% 61%, 32% 18%);
+}
+[data-apfx-mark][data-apfx-pair] {
+  --apfx-coin: 12px;
+  left: 2px;
+  top: 1px;
+  width: max-content !important;
+  border-radius: 99px !important;
+  background: #0c101c !important;
+  box-shadow: 0 0 0 1px #30374ada !important;
+}
+[data-apfx-mark][data-apfx-pair] > i {
+  width: calc(var(--apfx-coin) + 2px) !important;
+  height: calc(var(--apfx-coin) + 2px) !important;
+  flex: none !important;
+}
+[data-apfx-mark][data-apfx-pair] > i::before {
+  width: 78%;
+  height: 100%;
+}
+[data-apfx-mark] > span:empty { display: none !important; }
+[data-apfx-mark] > span:not(:empty) {
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  align-items: center !important;
+  gap: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  flex: none !important;
+}
+[data-apfx-mark] [data-apfx-coin] {
+  display: block !important;
+  width: var(--apfx-coin) !important;
+  height: var(--apfx-coin) !important;
+  border-radius: 50% !important;
+  flex: none !important;
+  background: #111624 !important;
+  box-shadow: 0 0 0 .5px #697084b0 !important;
+}
+[data-apfx-mark] [data-apfx-arrow] {
+  display: block !important;
+  width: var(--apfx-arrow, 10px) !important;
+  height: calc(var(--apfx-coin) * .65) !important;
+  flex: none !important;
+  background: #dbe3ff !important;
+  clip-path: polygon(8% 41%, 60% 41%, 41% 20%, 55% 8%, 96% 50%, 55% 92%, 41% 80%, 60% 59%, 8% 59%);
+}
+[data-apfx-glow] {
+  --edge: #ffad3b;
+  --halo: #ff860844;
+  --flare: #ffdb75;
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  overflow: hidden !important;
+  z-index: 26 !important;
+  border-radius: 5px !important;
+  box-shadow: inset 0 0 0 1px var(--edge), inset 0 0 9px 1px var(--halo) !important;
+}
+[data-apfx-glow]::before, [data-apfx-glow]::after {
+  content: "";
+  position: absolute;
+  width: 90px;
+  height: 3px;
+  offset-path: inset(1px round 4px);
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, var(--flare) 75%, #fffee3 92%, transparent);
+  box-shadow: 0 0 8px var(--edge);
+  animation: apfx-orbit 2.8s linear infinite;
+}
+[data-apfx-glow]::after { animation-delay: -1.4s; }
+@keyframes apfx-orbit { to { offset-distance: 100%; } }
+[data-apfx-glow="migrated"] {
+  --edge: #ff672b;
+  --halo: #ff4d0070;
+  --flare: #ffaf2b;
+  background: linear-gradient(0deg, #ff641c47, transparent 12px);
+}
+[data-apfx-glow="migrated"]::before { animation-duration: 1.65s; }
+[data-apfx-glow="migrated"]::after {
+  inset: auto -12px 0;
+  offset-path: none;
+  border-radius: 0;
+  width: auto;
+  height: 11px;
+  clip-path: polygon(0 100%, 0 20%, 2% 72%, 3% 6%, 4% 48%, 5% 29%, 6% 76%, 9% 80%, 10% 27%,
+    11% 61%, 13% 0, 13.5% 51%, 16% 79%, 18% 63%, 19% 23%, 20% 62%, 21% 47%, 22% 78%,
+    25% 80%, 26% 32%, 27% 68%, 29% 42%, 30% 11%, 31% 55%, 32% 26%, 33% 75%, 38% 79%,
+    39% 27%, 40% 67%, 42% 42%, 43% 0, 44% 58%, 46% 71%, 47% 50%, 48% 80%, 51% 74%,
+    52% 33%, 53% 58%, 55% 13%, 56% 59%, 57% 41%, 58% 77%, 64% 79%, 65% 32%, 66% 63%,
+    67% 14%, 68% 53%, 69% 45%, 70% 81%, 74% 69%, 75% 21%, 76% 57%, 77% 3%, 78% 52%,
+    80% 75%, 82% 55%, 83% 78%, 86% 76%, 87% 35%, 88% 64%, 90% 16%, 91% 61%, 92% 38%,
+    93% 78%, 96% 74%, 97% 12%, 98% 56%, 100% 25%, 100% 100%);
+  background: linear-gradient(0deg, #ffed96, #ffab20 26%, #ff5c12 63%, #ff3526);
+  box-shadow: none;
+  transform-origin: bottom;
+  animation: apfx-embers .85s ease-in-out infinite alternate;
+}
+@keyframes apfx-embers {
+  0% { transform: translateX(-6px) scaleY(.55); opacity: .8; }
+  45% { transform: translateX(0) scaleY(1); opacity: 1; }
+  72% { transform: translateX(4px) scaleY(.65); }
+  100% { transform: translateX(8px) scaleY(.92); opacity: .92; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-apfx-glow]:not([data-full-motion])::before,
+  [data-apfx-glow]:not([data-full-motion])::after { animation: none; }
+}

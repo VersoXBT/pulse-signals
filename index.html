@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; script-src 'self'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
+  <title>Pulse Signals · Try wallet alerts for Axiom</title>
+  <meta name="description" content="Try buy and sell alerts on a simulated Axiom Pulse feed. Choose from 28 effects. No login, installation or wallet needed.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://versoxbt.github.io/pulse-signals/">
+  <meta property="og:title" content="Pulse Signals for Axiom">
+  <meta property="og:description" content="Try 28 buy and sell effects on a simulated Pulse feed. No login or wallet needed.">
+  <meta property="og:image" content="https://versoxbt.github.io/pulse-signals/demo/preview.png">
+  <meta property="og:image:alt" content="A simulated buy with the Cosmic whale animation on a Pulse card">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://versoxbt.github.io/pulse-signals/demo/preview.png">
+  <meta name="theme-color" content="#090b13">
+  <link rel="icon" href="extension/icons/brand.svg">
+  <link rel="stylesheet" href="extension/signal.css">
+  <link rel="stylesheet" href="demo/demo.css">
+  <script defer src="extension/settings.js"></script>
+  <script defer src="extension/messages.js"></script>
+  <script defer src="extension/art.js"></script>
+  <script defer src="extension/audio.js"></script>
+  <script defer src="extension/badge.js"></script>
+  <script defer src="demo/demo.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4ZM16 9q3 3 0 6m3-9q5 6 0 12"/></symbol>
+    <symbol id="muted" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4Zm13 1 4 4m0-4-4 4"/></symbol>
+    <symbol id="pulse" viewBox="0 0 24 24"><path d="M1 12h5l4-9 4 18 3-9h6"/></symbol>
+    <symbol id="tune" viewBox="0 0 24 24"><path d="M6 2v3m0 7v10M18 2v10m0 7v3"/><circle cx="6" cy="8" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="trend" viewBox="0 0 24 24"><path d="m3 17 7-7 4 4 7-8m-7 0h7v7"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8 11l3 3 5-5"/></symbol>
+    <symbol id="replay" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.6 8.6 0 1 1 .6 6"/></symbol>
+  </svg>
+  <header><nav>
+    <a class="brand" href="./"><img src="extension/icons/brand.svg" alt="" width="34" height="34">Pulse Signals</a>
+    <a class="nav-privacy" href="#privacy">Privacy</a>
+    <a href="https://github.com/VersoXBT/pulse-signals" class="source">GitHub <svg><use href="#arrow"/></svg></a>
+    <a class="get" href="#install"><svg><use href="#download"/></svg>Get extension</a>
+  </nav></header>
+  <main>
+    <section class="intro">
+      <h1>See who traded, <em>right on Pulse.</em></h1>
+      <p>Buy and sell alerts from tracked wallets and groups, on the token cards you watch.</p>
+    </section>
+    <div class="workspace">
+      <section class="feed panel" aria-label="Simulated Pulse feed">
+        <div class="bar"><h2><svg><use href="#pulse"/></svg>Pulse preview</h2><span class="sim"><i></i>Simulated feed</span></div>
+        <div class="rows" id="rows"></div>
+        <div class="hint" id="result" role="status">Select a card to replay an alert. All trades here are fictional.</div>
+      </section>
+      <section class="panel controls" aria-label="Alert controls">
+        <div class="bar"><h2><svg><use href="#tune"/></svg>Try an alert</h2>
+          <button type="button" class="audio" aria-pressed="false" id="audio"><svg><use href="#muted"/></svg><span>Sound off</span></button>
+        </div>
+        <div class="editor">
+          <div class="sides" role="group" aria-label="Trade side">
+            <button type="button" id="buy" aria-pressed="true"><svg><use href="#trend"/></svg>Buy</button>
+            <button type="button" id="sell" aria-pressed="false"><svg><use href="#trend"/></svg>Sell</button>
+          </div>
+          <div class="field">
+            <label for="animation">Animation <span id="counter"></span></label>
+            <div class="combo">
+              <button type="button" id="prev" aria-label="Previous animation"><svg><use href="#down"/></svg></button>
+              <div class="select"><select id="animation"></select><svg><use href="#down"/></svg></div>
+              <button type="button" id="next" aria-label="Next animation"><svg><use href="#down"/></svg></button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="cue">Sound</label>
+            <div class="select"><select id="cue"></select><svg><use href="#down"/></svg></div>
+          </div>
+          <div class="field slider">
+            <label for="duration">Duration <output for="duration" id="duration-value">2 s</output></label>
+            <input id="duration" type="range" min="0.5" max="3" step="0.1" value="2">
+          </div>
+          <button type="button" class="play" id="play"><svg><use href="#replay"/></svg><span>Replay buy alert</span></button>
+        </div>
+      </section>
+    </div>
+    <noscript>Enable JavaScript to run the simulated feed.</noscript>
+    <p class="safety"><svg><use href="#lock"/></svg>Try it here without signing in, connecting a wallet or installing anything.</p>
+    <section class="install" id="install">
+      <div>
+        <p class="kicker">Brave &amp; Chrome <span id="version"></span></p>
+        <h2>Bring alerts to Axiom</h2>
+        <a class="get" id="zip" href="https://github.com/VersoXBT/pulse-signals/releases/latest"><svg><use href="#download"/></svg>Download ZIP</a>
+        <a class="release" href="https://github.com/VersoXBT/pulse-signals/releases/latest">Release notes <svg><use href="#arrow"/></svg></a>
+      </div>
+      <ol>
+        <li>Extract the ZIP to a folder you’ll keep.</li>
+        <li>Go to <code>brave://extensions/</code> or <code>chrome://extensions/</code>. Enable Developer mode, choose <b>Load unpacked</b> and select the folder with <code>manifest.json</code>.</li>
+        <li>Refresh Pulse, open Pulse Signals and select <b>Test on Pulse</b>. Live alerts use your existing Axiom tracker.</li>
+      </ol>
+    </section>
+    <section id="privacy">
+      <h2><svg><use href="#lock"/></svg>Privacy &amp; security</h2>
+      <p>The extension runs on axiom.trade. It uses your existing session for tracker data. It doesn’t ask for private keys, read balances or place orders. Preferences and clips stay in your browser. You can turn off daily GitHub release checks in Help.</p>
+      <a href="https://github.com/VersoXBT/pulse-signals/blob/main/PRIVACY.md">Read the full policy <svg><use href="#arrow"/></svg></a>
+    </section>
+  </main>
+  <footer><span>Pulse Signals is independent of Axiom.</span><a href="https://github.com/VersoXBT/pulse-signals/issues">Give feedback <svg><use href="#arrow"/></svg></a></footer>
+</body>
+</html>

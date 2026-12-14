@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulse Signals</title>
+  <link rel="icon" href="icons/48.png">
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="signal.css">
+  <link rel="stylesheet" href="cards.css">
+  <script defer src="settings.js"></script>
+  <script defer src="messages.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="badge.js"></script>
+  <script defer src="placement.js"></script>
+  <script defer src="quote-icons.js"></script>
+  <script defer src="audio.js"></script>
+  <script defer src="picker.js"></script>
+  <script defer src="wallets.js"></script>
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M14 4v16M7 10l2 2-2 2"/></symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 8V6.5A2.5 2.5 0 0 1 5.5 4H18v4M3 8h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M21 12h-5a2 2 0 0 0 0 4h5"/></symbol>
+      <symbol id="i-group" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 5 0 0 1 14 0v1M16 5a3.5 3.5 0 0 1 0 6.7M18 14a5 4 0 0 1 4 5v1"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12h5l4-9 4 18 3-9h4"/></symbol>
+      <symbol id="i-feed" viewBox="0 0 24 24"><path d="M3 4v16m9-18v19m9-16v14"/><path fill="currentColor" d="M1 8h4v7H1zm9-3h4v6h-4zm9 5h4v6h-4z"/></symbol>
+      <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.7 2.5c-1.3.8-1.7 1.2-1.7 2M12 17v.1"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9M14 6h7v7"/></symbol>
+      <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2.7 7.5"/></symbol>
+      <symbol id="i-move" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20M5.5 8.5 2 12l3.5 3.5m13-7L22 12l-3.5 3.5m-10-10L12 2l3.5 3.5m-7 13L12 22l3.5-3.5"/></symbol>
+      <symbol id="i-resize" viewBox="0 0 24 24"><path d="M4 4l16 16M4 11V4h7m2 16h7v-7"/></symbol>
+      <symbol id="i-center" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/><circle fill="currentColor" cx="12" cy="12" r="1"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M6.5 4.7v14.6L19 12Z"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 4c1 6 2 7 8 8-6 1-7 2-8 8-1-6-2-7-8-8 6-1 7-2 8-8ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-note" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4M12 3v12M7 8l5-5 5 5"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+      <symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13 1 5 5m0-5-5 5"/></symbol>
+      <symbol id="i-ext" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+      <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M7 10v4m5-4h5m-5 4h3"/></symbol>
+      <symbol id="i-fire" viewBox="0 0 24 24"><path d="M13 2q2 5-2 11Q8 10 8 7C0 16 7 22 12 22c9 0 11-11 1-20Z"/></symbol>
+    </defs>
+  </svg>
+  <header>
+    <img class="brand" src="icons/brand.svg" width="37" height="37" alt="">
+    <div class="identity">
+      <h1>Pulse Signals <small id="version"></small></h1>
+      <p id="status" role="status" data-i18n="connect">Connecting to Pulse…</p>
+    </div>
+    <div class="utilities">
+      <label class="locale">
+        <span id="language-code" aria-hidden="true">EN</span><svg><use href="#i-arrow"/></svg>
+        <select id="language" data-tip="language">
+          <option value="en" lang="en">English</option>
+          <option value="fr" lang="fr">Français</option>
+          <option value="de" lang="de">Deutsch</option>
+          <option value="ru" lang="ru">Русский</option>
+        </select>
+      </label>
+      <button id="open-panel" class="square" type="button" disabled data-tip="openPanel"><svg><use href="#i-panel"/></svg></button>
+      <label class="switch master"><input id="enabled" type="checkbox" role="switch" data-tip="enabled"><span></span></label>
+    </div>
+  </header>
+  <button type="button" id="reload-extension" class="primary" data-i18n="reload" hidden>Reload extension</button>
+  <a id="new-release" class="notice-update" href="https://github.com/VersoXBT/pulse-signals/releases/latest" target="_blank" rel="noopener noreferrer" hidden>
+    <span id="release-title"></span><svg><use href="#i-ext"/></svg>
+  </a>
+  <main>
+    <nav class="tabs" data-aria="menu">
+      <button id="trades-tab" aria-controls="trades-panel" aria-pressed="true"><svg><use href="#i-pulse"/></svg><span data-i18n="trades"></span></button>
+      <button id="feed-tab" aria-controls="feed-panel" aria-pressed="false"><svg><use href="#i-feed"/></svg><span data-i18n="feed"></span></button>
+      <button id="wallets-tab" aria-controls="wallets-panel" aria-pressed="false"><svg><use href="#i-wallet"/></svg><span data-i18n="wallets"></span></button>
+      <button id="help-tab" aria-controls="help-panel" aria-pressed="false" data-tip="help"><svg><use href="#i-help"/></svg><span data-i18n="help"></span></button>
+    </nav>
+    <div id="trades-panel" class="pane">
+      <div class="segment" role="group" data-aria="side">
+        <button id="buy" aria-pressed="true"><svg><use href="#i-up"/></svg><span data-i18n="buy"></span></button>
+        <button id="sell" aria-pressed="false"><svg><use href="#i-up"/></svg><span data-i18n="sell"></span></button>
+      </div>
+      <section class="preview" data-aria="preview">
+        <div class="stage">
+          <svg class="market" viewBox="0 0 360 112" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="depth"><stop stop-color="#657dff" stop-opacity=".7"/><stop offset=".37" stop-color="#4052b6" stop-opacity=".12"/><stop offset=".63" stop-color="#4052b6" stop-opacity=".12"/><stop offset="1" stop-color="#7690ff" stop-opacity=".7"/></linearGradient>
+              <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 0H18M0 0V18" stroke="#6980d6" stroke-opacity=".22"/></pattern>
+            </defs>
+            <rect width="360" height="112" fill="url(#grid)"/>
+            <g stroke="url(#depth)">
+              <path d="M6 66v26m12-18v26m12-48v37m12-47v33m12-38v20m12-32v27m12-21v25m12-12v32m12-28v15m12-47v45m12-36v21m108 35v18m12-35v20m12-47v40m12-44v30m12-22v39m12-14v24m12-47v43m12-50v21m12-33v27m12-8v30m12-49v34" stroke-width="1.25"/>
+              <path d="M6 72v14m12-8v13m12-30v21m12-31v15m12-10v.1m12-25v14m12-7v12m12 2v15m12-16v10m12-31v24m12-23v10m108 43v11m12-27v11m12-29v20m12-31v20m12-11v20m12-5v14m12-30v19m12-25v13m12-24v13m12-7v17m12-26v18" stroke-width="6"/>
+            </g>
+          </svg>
+          <div id="sample"></div>
+          <div id="placement-tools" hidden>
+            <button type="button" class="grip" id="move-alert" data-tip="moveAlert"><svg><use href="#i-move"/></svg></button>
+            <button type="button" class="grip" id="resize-alert" role="slider" data-tip="resizeAlert"><svg><use href="#i-resize"/></svg></button>
+          </div>
+        </div>
+        <div class="edit-bar">
+          <div class="zoom-bar">
+            <button type="button" id="zoom-out" data-tip="zoomOut"><svg viewBox="0 0 20 20"><path d="M4 10h12"/></svg></button>
+            <output id="zoom-label" for="resize-alert">100%</output>
+            <button type="button" id="zoom-in" data-tip="zoomIn"><svg viewBox="0 0 20 20"><path d="M4 10h12M10 4v12"/></svg></button>
+          </div>
+          <button type="button" id="replay" data-tip="replay"><svg><use href="#i-replay"/></svg></button>
+          <button type="button" id="reset-placement" data-tip="resetPlacement"><svg><use href="#i-center"/></svg><span data-i18n="resetLayout"></span></button>
+        </div>
+        <div class="line test-line">
+          <span id="test-status" role="status"></span>
+          <button type="button" class="primary" id="test" disabled><svg><use href="#i-play"/></svg><span data-i18n="test"></span></button>
+        </div>
+      </section>
+      <section class="settings" id="trade-settings" data-aria="menu">
+        <div class="line option">
+          <label for="effect-button"><svg><use href="#i-spark"/></svg><span id="effect-title" data-i18n="animation"></span></label>
+          <select id="effect" hidden></select>
+          <button type="button" class="select" id="effect-button" aria-haspopup="listbox" aria-controls="preset-list" aria-expanded="false" aria-labelledby="effect-title effect-value"><span id="effect-value"></span><svg><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="line option">
+          <label for="duration"><svg><use href="#i-clock"/></svg><span data-i18n="duration"></span></label>
+          <div class="slider"><input id="duration" type="range" min="0" max="3" step="0.05" value="1.65"><output id="duration-label" for="duration"></output></div>
+        </div>
+        <div id="motion-settings" hidden>
+          <label><input id="fullMotion" type="checkbox"><span data-i18n="motion"></span></label>
+          <p data-i18n="motionInfo"></p>
+        </div>
+        <div class="audio option">
+          <div class="line">
+            <label for="sound-preset-button"><svg><use href="#i-note"/></svg><span id="sound-title"></span></label>
+            <div class="file-line">
+              <button id="listen" type="button" class="square" data-tip="listen"><svg><use href="#i-play"/></svg></button>
+              <select id="sound-preset" hidden></select>
+              <button type="button" class="select" id="sound-preset-button" aria-haspopup="listbox" aria-controls="preset-list" aria-expanded="false" aria-labelledby="sound-title sound-preset-value"><span id="sound-preset-value"></span><svg><use href="#i-arrow"/></svg></button>
+              <button id="choose" type="button" class="square" data-tip="upload"><svg><use href="#i-upload"/></svg></button>
+              <input id="file" type="file" accept="audio/*,.wav,.mp3,.ogg,.m4a,.flac,.aac,.webm" hidden>
+            </div>
+          </div>
+          <div id="crop" hidden>
+            <span id="file-name"></span>
+            <label for="offset"><span data-i18n="crop"></span><output id="range-label" for="offset"></output></label>
+            <input id="offset" type="range" min="0" step="0.01" value="0">
+            <div class="crop-actions"><button type="button" id="cancel" data-i18n="cancel"></button><button type="button" id="save" class="primary" data-i18n="save"></button></div>
+          </div>
+          <div class="line footnote"><span id="notice" role="status"></span><button type="button" id="reset" data-i18n="reset" hidden></button></div>
+        </div>
+        <div class="line option fields" role="group" data-aria="onCard">
+          <span class="caption"><svg><use href="#i-card"/></svg><span data-i18n="onCard"></span></span>
+          <div class="choices">
+            <label><input id="showEmoji" type="checkbox"><span data-i18n="emoji"></span></label>
+            <label><input id="showName" type="checkbox"><span data-i18n="nickname"></span></label>
+            <label><input id="showAmount" type="checkbox"><span data-i18n="amount"></span></label>
+          </div>
+        </div>
+      </section>
+      <section id="library" hidden>
+        <div class="line library-heading">
+          <strong id="library-title"></strong>
+          <span id="library-hint" data-i18n="hoverHint"></span>
+          <button type="button" id="library-close" data-tip="close"><svg><use href="#i-close"/></svg></button>
+        </div>
+        <div id="preset-list" role="listbox" tabindex="0" aria-labelledby="library-title" aria-describedby="library-hint"></div>
+      </section>
+    </div>
+    <div id="feed-panel" class="pane" hidden>
+      <section class="feed-box group-box">
+        <div class="line">
+          <label for="groupAlerts"><svg><use href="#i-group"/></svg><span data-i18n="groupAlerts"></span></label>
+          <label class="switch"><input id="groupAlerts" type="checkbox" role="switch"><span></span></label>
+        </div>
+        <p id="group-state" role="status" data-i18n="groupClosed"></p>
+      </section>
+      <section class="feed-box">
+        <div class="line">
+          <label for="markLaunches"><svg><use href="#i-spark"/></svg><span data-i18n="launches"></span></label>
+          <label class="switch"><input id="markLaunches" type="checkbox" role="switch"><span></span></label>
+        </div>
+        <p data-i18n="match"></p>
+        <div class="legend">
+          <span><span data-apfx-mark="new" aria-hidden="true"><i></i></span><span data-i18n="solo"></span></span>
+          <span><span data-apfx-mark="original" aria-hidden="true"><i></i></span><span data-i18n="first"></span></span>
+          <span><span data-apfx-mark="vamp" aria-hidden="true"><i></i><span id="delta-example"></span></span><span data-i18n="repeat"></span></span>
+        </div>
+        <div class="marker-options">
+          <label class="quote-choice"><input type="checkbox" id="showQuote"><span data-i18n="quote"></span></label>
+          <label class="quote-choice"><input type="checkbox" id="showTextChanges"><span data-i18n="textChanges"></span></label>
+        </div>
+      </section>
+      <section class="feed-box">
+        <div class="line">
+          <label for="migrationGlow"><svg><use href="#i-fire"/></svg><span data-i18n="glow"></span></label>
+          <label class="switch"><input id="migrationGlow" type="checkbox" role="switch"><span></span></label>
+        </div>
+        <p data-i18n="threshold"></p>
+        <div id="migration-sample">
+          <span id="sample-border" data-apfx-glow="final" aria-hidden="true"></span>
+          <strong id="sample-column">Final Stretch</strong><span>MC <b>$22K</b></span>
+        </div>
+        <div class="line">
+          <label for="migrationSound"><svg><use href="#i-note"/></svg><span data-i18n="chime"></span></label>
+          <label class="switch"><input id="migrationSound" type="checkbox" role="switch"><span></span></label>
+        </div>
+        <div class="line trial">
+          <span id="migration-result" role="status"></span>
+          <button type="button" class="primary" id="try-migration" data-i18n="tryMigration"></button>
+        </div>
+      </section>
+    </div>
+    <div id="wallets-panel" class="pane" hidden>
+      <div class="line wallet-tools">
+        <label class="wallet-search">
+          <svg><use href="#i-search"/></svg>
+          <input id="wallet-search" type="search" data-aria="walletSearch" autocomplete="off" spellcheck="false">
+        </label>
+        <button id="wallet-all" type="button" data-i18n="enableAll" disabled></button>
+      </div>
+      <section class="wallet-box" data-aria="wallets">
+        <div class="line wallet-heading">
+          <span data-i18n="walletAlerts"></span>
+          <span id="wallet-total" role="status"></span>
+        </div>
+        <div id="wallet-list"></div>
+        <p id="wallet-empty" role="status"></p>
+      </section>
+      <p class="wallet-note" data-i18n="walletInfo"></p>
+      <p id="wallet-error" role="alert" hidden></p>
+    </div>
+    <div id="help-panel" class="pane" hidden>
+      <section class="start">
+        <h2 data-i18n="helpTitle"></h2>
+        <p data-i18n="helpIntro"></p>
+        <div class="actions">
+          <a target="_blank" rel="noopener noreferrer" href="https://axiom.trade/trackers"><span>Trackers</span><svg><use href="#i-ext"/></svg></a>
+          <a class="primary" target="_blank" rel="noopener noreferrer" href="https://axiom.trade/pulse"><span data-i18n="open"></span><svg><use href="#i-ext"/></svg></a>
+        </div>
+      </section>
+      <div class="support-links">
+        <a href="https://versoxbt.github.io/pulse-signals/" target="_blank" rel="noopener noreferrer"><svg><use href="#i-pulse"/></svg><span data-i18n="demo"></span></a>
+        <a href="https://github.com/VersoXBT/pulse-signals" target="_blank" rel="noopener noreferrer"><span>GitHub</span><svg><use href="#i-ext"/></svg></a>
+      </div>
+      <section class="faq">
+        <details id="privacy"><summary data-i18n="privacy"></summary>
+          <p data-i18n="privacyAccess"></p>
+          <p data-i18n="privacyLocal"></p>
+          <p data-i18n="privacyChecks"></p>
+          <p><a class="policy-link" href="https://github.com/VersoXBT/pulse-signals/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer"><span data-i18n="privacyMore"></span><svg><use href="#i-ext"/></svg></a></p>
+        </details>
+        <details id="updates"><summary data-i18n="versions"></summary>
+          <div class="line update-setting"><label for="auto-check" data-i18n="autoCheck"></label><label class="switch"><input type="checkbox" id="auto-check" role="switch"><span></span></label></div>
+          <p data-i18n="updateHelp"></p>
+          <div class="line update-action"><span id="update-result" role="status"></span>
+            <button type="button" id="check-now" data-i18n="checkNow"></button>
+          </div>
+        </details>
+        <details><summary data-i18n="helpTest"></summary><p data-i18n="helpTestBody"></p></details>
+        <details><summary data-i18n="helpPlacement"></summary><p data-i18n="helpPlacementBody"></p></details>
+        <details><summary data-i18n="helpGroups"></summary><p data-i18n="helpGroupsBody"></p></details>
+        <details><summary data-i18n="helpMarks"></summary><p data-i18n="helpMarksBody"></p></details>
+        <details><summary data-i18n="helpSound"></summary><p data-i18n="helpSoundBody"></p></details>
+        <details><summary data-i18n="helpFix"></summary><p data-i18n="helpFixBody"></p></details>
+      </section>
+      <div class="about"><img src="icons/32.png" width="18" height="18" alt=""><span data-i18n="independent"></span></div>
+    </div>
+    <div class="line shared">
+      <label for="sound"><svg class="off"><use href="#i-muted"/></svg><svg class="on"><use href="#i-sound"/></svg><span data-i18n="sound"></span></label>
+      <label class="switch"><input id="sound" type="checkbox" role="switch"><span></span></label>
+    </div>
+  </main>
+</body>
+</html>

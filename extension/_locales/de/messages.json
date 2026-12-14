@@ -1,0 +1,8 @@
+{
+  "title": {
+    "message": "Pulse Signals für Axiom"
+  },
+  "description": {
+    "message": "Zeigt Trades aus Gruppen und beobachteten Wallets, wiederholte Token-Starts und Migrationen direkt auf Axiom Pulse an."
+  }
+}

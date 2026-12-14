@@ -1,0 +1,8 @@
+{
+  "title": {
+    "message": "Pulse Signals для Axiom"
+  },
+  "description": {
+    "message": "Сделки кошельков из трекера и групп Axiom, метки повторных запусков и уведомления о миграции в Pulse."
+  }
+}

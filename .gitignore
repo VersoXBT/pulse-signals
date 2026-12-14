@@ -1,0 +1,14 @@
+dist/
+**/_metadata/
+__pycache__/
+*.pyc
+*.zip
+*.log
+.env*
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.playwright*/
