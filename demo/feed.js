@@ -26,7 +26,7 @@ function createDemoFeed(onTrade) {
   const cards = [];
   let generation = 0, asset = 0, step = 0, countdown = 4;
   let paused = reduced.matches, inView = true, timer;
-  let selected;
+  let selected, traderOffset = 0;
 
   function mark(card, kind, flip = false) {
     const { badge, row, token, quote } = card;
@@ -170,11 +170,17 @@ function createDemoFeed(onTrade) {
   }).observe(rows);
   sync();
 
+  function hold() {
+    countdown = 7;
+  }
+
   return {
-    select(manual) {
-      if (manual) countdown = 7;
+    hold,
+    select(manual, replay) {
+      if (manual) hold();
+      if (replay) traderOffset = (traderOffset + 1) % traders.length;
       for (const card of cards) card.row.setAttribute("aria-pressed", String(card === selected));
-      const trader = traders[(selected.seed + step + 3) % traders.length];
+      const trader = traders[(selected.seed + step + 3 + traderOffset) % traders.length];
       return { ...trader, row: selected.row, ticker: selected.token.id.toUpperCase() };
     }
   };

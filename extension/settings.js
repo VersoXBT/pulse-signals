@@ -23,7 +23,7 @@ const PulseSettings = (() => {
   const illustrated = new Set([...effects.highlights, ...effects.vivid, ...effects.arcade, ...effects.fantasy]);
   // Identify the scripts actually executing. An unpacked popup can read new files
   // while getManifest() and the registered content scripts still belong to an older release.
-  const version = "1.12.1";
+  const version = "1.12.2";
   const sounds = {
     tone: {},
     aurora: { file: "aurora.mp3", group: "studio" },

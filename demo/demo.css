@@ -12,7 +12,12 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 nav,main,footer{width:min(1112px,91vw);margin:auto;position:relative}
 header{border-bottom:1px solid #21273b;background:#090c15cf}
 nav{height:74px;gap:30px;font-size:14px;color:#b6bfd9}
-.brand{font-size:20px;letter-spacing:-.7px;font-weight:700;color:white;margin-right:auto;gap:11px}
+.wordmark{display:grid;position:relative;padding-left:47px;margin-right:auto;justify-items:start;gap:2px;line-height:1.15}
+.brand{font-size:20px;letter-spacing:-.7px;font-weight:700;color:white}
+.brand img{position:absolute;left:0;top:50%;transform:translateY(-50%)}
+.credit{gap:4px;color:#a6b0cc;font-weight:450;font-size:12px;white-space:nowrap}
+.credit strong{font-weight:600;color:#a5b6ff}
+.credit:hover strong{color:white;text-decoration:underline;text-underline-offset:2px}
 nav a:hover,footer a:hover,.release:hover,#privacy a:hover{color:white}
 .source svg,.release svg,footer svg,#privacy a svg{width:14px;height:14px}
 .get,.play{color:#fff;border:1px solid #748aff;background:linear-gradient(170deg,#627eff,#425be9);box-shadow:inset 0 1px 0 #ffffff17,0 5px 16px #283eac30;border-radius:10px;padding:0 16px;height:39px;font-size:14px}
@@ -89,7 +94,17 @@ select:hover,.combo button:hover{background:#212b44;border-color:#556692}
 .slider input::-webkit-slider-thumb{appearance:none;width:14px;height:14px;margin-top:-5px;border:2px solid #6b81ff;border-radius:50%;background:white}
 .slider input::-moz-range-track{height:4px;background:#343e56}
 .slider input::-moz-range-progress{height:4px;background:#667fff}
-.play{height:44px;font-size:15px}
+.play{height:44px;font-size:15px;position:relative;overflow:hidden;width:100%}
+.play:active{filter:brightness(.93)}
+.play[data-state=buy]{background:#12443e;border-color:#288a79;color:#8effdb;--progress:var(--mint)}
+.play[data-state=sell]{background:#471f33;border-color:#a34b6e;color:#ffb5c7;--progress:var(--pink)}
+#play-progress{position:absolute;inset:auto 0 0;height:3px;transform:scaleX(0);transform-origin:left;background:var(--progress)}
+.motion-note{display:none;margin-bottom:8px;color:#b8c2df;font-size:12px;line-height:1.3}
+@media(prefers-reduced-motion:reduce){.motion-note{display:block}}
+.token:has(>[data-replay][data-side=buy]){--replay-color:49 237 187}
+.token:has(>[data-replay][data-side=sell]){--replay-color:255 114 145}
+.token:has(>[data-replay]:not([data-still])){box-shadow:inset 0 0 0 1px rgb(var(--replay-color) / .9),inset 0 0 22px rgb(var(--replay-color) / .16)}
+#result[data-error]{color:#ffb9c9}
 .safety{margin:23px 0 58px;justify-content:center;gap:7px;font-size:13px;text-align:center;color:#a1acca}
 .safety svg{color:#7b96ed;width:17px}
 .install,#privacy,footer{border-top:1px solid var(--line);padding:43px 0;scroll-margin-top:15px}
@@ -122,12 +137,13 @@ footer{justify-content:space-between;font-size:13px;color:#99a5c1;padding:22px 0
   .intro{padding:32px 0 24px}
   .intro p{max-width:435px}
   nav{gap:17px;height:60px}
+  .wordmark{padding-left:37px}
   .brand{font-size:18px;gap:7px}
   .brand img{width:29px;height:29px}
   .bar{height:47px}
   h2{font-size:15px}
   .editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:11px 15px}
-  .sides,.play,.editor .field:first-of-type{grid-column:1/-1}
+  .sides,.play-control,.editor .field:first-of-type{grid-column:1/-1}
   .editor .field:nth-child(2){grid-column:1/-1}
   .slider{display:flex;flex-direction:column;justify-content:space-between;padding-bottom:10px}
   .safety{margin:16px auto 32px;text-align:left;max-width:90%}
@@ -145,6 +161,7 @@ footer{justify-content:space-between;font-size:13px;color:#99a5c1;padding:22px 0
 }
 @media(max-width:510px){
   .brand{font-size:16px;letter-spacing:-.5px}
+  .wordmark .credit{font-size:10px}
   .get{padding:0 11px;font-size:12px;gap:6px;height:35px}
   .source{display:none}
   .intro{padding:26px 0 19px}
@@ -169,7 +186,9 @@ footer{justify-content:space-between;font-size:13px;color:#99a5c1;padding:22px 0
   .token{padding:8px 12px}
 }
 @container (max-width:570px){
-  #result{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #result:not([data-error]){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .hint:has([data-error]) .legend{display:none}
+  #result[data-error]{text-align:center}
   .hint{justify-content:center}
   .legend{column-gap:clamp(14px,6cqw,38px)}
   .trend svg{width:70px}

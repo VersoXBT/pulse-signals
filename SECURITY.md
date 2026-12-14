@@ -1,5 +1,7 @@
 # Security
 
+Vibed by [@0xVerso](https://x.com/0xVerso)
+
 Use the [latest public release](https://github.com/VersoXBT/pulse-signals/releases/latest). Earlier builds may lack update notices. Check the [privacy policy](PRIVACY.md) for what runs on Axiom, what stays in your browser and when GitHub is contacted.
 
 ## Before you install

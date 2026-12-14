@@ -1,7 +1,8 @@
 {
   "manifest_version": 3,
   "name": "__MSG_title__",
-  "version": "1.12.1",
+  "version": "1.12.2",
+  "author": "@0xVerso",
   "homepage_url": "https://github.com/VersoXBT/pulse-signals",
   "default_locale": "en",
   "description": "__MSG_description__",

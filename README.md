@@ -1,10 +1,14 @@
 # Pulse Signals for Axiom
 
+Vibed by [@0xVerso](https://x.com/0xVerso)
+
 See buys and sells from wallets you follow directly on Axiom Pulse cards. Choose a different effect and sound for each side. Works with Solana and Base in Brave and Chrome. Independent project, unaffiliated with Axiom.
 
 **[Try the interactive demo](https://versoxbt.github.io/pulse-signals/)** · **[Download the extension](https://github.com/VersoXBT/pulse-signals/releases/latest)** · [Privacy & security](PRIVACY.md)
 
 The demo cycles through fictional launches and trades. Watch a blue **N** turn into a gold star when a second token appears with the same post. The red sword marks the repeat, and the icons beside it show how the quote asset changed. Pause the feed to inspect a card or select a card to try an alert. No extension, Axiom account or wallet is needed.
+
+Choose **Buy** or **Sell**, then press **Play** to replay the selected effect with a new sample trader on the highlighted card. The button shows the ticker and progress. When reduced motion is enabled, the feed starts paused and each press of Play runs a single animation. Enable **Sound** to hear previews.
 
 [![Simulated Pulse feed with launch markers and a Soft echo buy alert](https://versoxbt.github.io/pulse-signals/demo/preview.png)](https://versoxbt.github.io/pulse-signals/)
 

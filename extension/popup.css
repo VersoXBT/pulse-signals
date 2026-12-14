@@ -39,7 +39,12 @@ svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; s
 header, .utilities, .locale, .line, .line > label, .caption, .segment, .fields, .choices, .choices label,
 .file-line, .tabs, .slider, .actions, .legend, .legend > span, .quote-choice, .about,
 #motion-settings label, #crop label, .crop-actions { display: flex; align-items: center; }
-header { padding: 13px var(--space) 11px; gap: 10px; }
+header { display: grid; grid-template-columns: 37px minmax(0, 1fr) max-content; padding: 10px var(--space) 7px; gap: 4px 10px; }
+.brand, .identity { grid-row: span 2; }
+.utilities { justify-self: end; }
+.credit { grid-column: 3; justify-self: center; gap: 3px; white-space: nowrap; color: var(--dim); font-size: 11px; font-weight: 450; line-height: 13px; }
+.credit strong { color: #a7bbff; font-weight: 600; }
+.credit:hover strong { color: white; text-decoration: underline; text-underline-offset: 2px; }
 .brand { flex: none; display: block; border-radius: 11px; }
 .identity { min-width: 0; flex: 1; }
 h1 { display: flex; align-items: center; gap: 7px; font-size: 18px; font-weight: 680; letter-spacing: -.7px; line-height: 22px; white-space: nowrap; }
@@ -311,7 +316,8 @@ main:has(#library:not([hidden])) > .shared { display: none; }
   .actions { flex-wrap: wrap; }
   .utilities { gap: 4px; }
   h1 { font-size: 16px; }
-  header { gap: 6px; }
+  header { gap: 4px 6px; }
+  .credit { font-size: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 

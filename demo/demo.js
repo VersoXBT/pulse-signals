@@ -10,10 +10,12 @@
     sell: { effect: defaults.sell.effect, cue: "impact", duration: 1.6 }
   };
   let side = "buy", audible = false, previous = null, serial = 0;
-  const feed = createDemoFeed(play);
+  const feed = createDemoFeed(auto => play({ auto }));
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const animation = el("animation"), cue = el("cue"), duration = el("duration");
-  const hint = el("result").textContent;
+  const result = el("result"), hint = result.textContent;
+  const button = el("play"), label = el("play-label");
+  let progress, finishTimer;
   const effects = Object.values(PulseSettings.effects).flat();
   const version = PulseSettings.version;
   el("version").textContent = "v" + version;
@@ -50,34 +52,88 @@
     cue.value = profile.cue;
     duration.value = profile.duration;
     el("counter").textContent = (effects.indexOf(profile.effect) + 1) + " / " + effects.length;
-    el("play").querySelector("span").textContent = "Play " + side + " alert";
+    button.setAttribute("aria-label", "Play " + side + " alert");
+    resetButton();
     showDuration();
   }
 
+  function resetButton() {
+    progress?.cancel();
+    delete button.dataset.state;
+    label.textContent = button.getAttribute("aria-label");
+  }
+
+  function reveal(row) {
+    const box = row.getBoundingClientRect();
+    if (box.top < 0 || box.bottom > innerHeight) {
+      row.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
+    }
+  }
+
+  function report(message) {
+    result.dataset.error = "";
+    result.textContent = message;
+  }
+
   // Automatic trades alternate sides without changing the controls being edited.
-  async function play(automaticSide, initial = false) {
+  async function play({ auto, initial = false, replay = false } = {}) {
     const ticket = ++serial;
-    const token = feed.select(!automaticSide);
-    const action = automaticSide || side;
+    const token = feed.select(!auto, replay);
+    const action = auto || side;
     const { effect, duration: seconds, cue: preset } = profiles[action];
-    const frozen = reduced.matches;
+    // With reduced motion, only a deliberate press of Play animates the sample.
+    const frozen = reduced.matches && !replay;
     const trade = { side: action, name: token.wallet, emoji: token.emoji, amount: token.amount, chain: "sol" };
-    const options = PulseSettings.read({ [action + ".effect"]: effect, [action + ".durationMs"]: seconds * 1000, showAmount: true });
-    el("result").textContent = initial ? hint : token.wallet + (action === "buy" ? " bought " : " sold ") +
-      token.ticker + " · " + token.amount + " SOL";
-    if (audible && !initial && !document.hidden) PulseAudio.play(null, action, preset).catch(() => {
-      if (ticket === serial) { sound(false); el("result").textContent = "Sound unavailable. Try a different cue."; }
-    });
+    const options = PulseSettings.read({ [action + ".effect"]: effect, [action + ".durationMs"]: seconds * 1000,
+      showAmount: true, fullMotion: replay });
+    clearTimeout(finishTimer);
+    resetButton();
+    result.setAttribute("aria-live", auto ? "off" : "polite");
+    delete result.dataset.error;
+    if (replay) {
+      button.dataset.state = "loading";
+      label.textContent = "Loading · " + token.ticker;
+    }
     try { await PulseArt.prepare(effect); }
     catch {
-      if (ticket === serial) el("result").textContent = "Could not load this animation. Try another effect.";
+      if (ticket === serial) {
+        previous?.remove();
+        resetButton();
+        report("Animation unavailable. Press Play to retry.");
+      }
       return;
     }
-    if (ticket !== serial) return;
+    if (ticket !== serial || !token.row.isConnected) return;
+    if (!auto) feed.hold();
     previous?.remove();
+    if (replay) {
+      reveal(token.row);
+      button.dataset.state = action;
+      label.textContent = "Playing " + action + " · " + token.ticker;
+      progress = el("play-progress").animate(
+        [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: seconds * 1000, fill: "forwards" }
+      );
+    }
+    result.textContent = initial ? hint : token.wallet + (action === "buy" ? " bought " : " sold ") +
+      token.ticker + " · " + token.amount + " SOL";
+    if (audible && !initial && !document.hidden) PulseAudio.play(null, action, preset).catch(() => {
+      if (ticket === serial) { sound(false); report("Sound unavailable. Try a different cue."); }
+    });
     const layer = PulseBadge.layer(trade, options, { sample: true, still: frozen });
+    layer.toggleAttribute("data-replay", replay);
     if (frozen) layer.setAttribute("data-still", "");
-    else layer.querySelector(".apfx-chip").addEventListener("animationend", () => layer.setAttribute("data-still", ""), { once: true });
+    else {
+      const chip = layer.querySelector(".apfx-chip");
+      const finish = event => {
+        if (ticket !== serial || (event && (event.target !== chip || event.pseudoElement))) return;
+        clearTimeout(finishTimer);
+        chip.removeEventListener("animationend", finish);
+        layer.setAttribute("data-still", "");
+        if (replay) resetButton();
+      };
+      chip.addEventListener("animationend", finish);
+      finishTimer = setTimeout(finish, seconds * 1000 + 150);
+    }
     token.row.append(layer);
     previous = layer;
   }
@@ -96,7 +152,7 @@
   duration.addEventListener("input", () => { profiles[side].duration = duration.valueAsNumber; showDuration(); });
   duration.addEventListener("change", () => play());
   el("audio").addEventListener("click", () => { sound(!audible); if (audible) play(); });
-  el("play").addEventListener("click", () => play());
+  button.addEventListener("click", () => play({ replay: true }));
   reflect();
-  play(side, true);
+  play({ auto: side, initial: true });
 })();

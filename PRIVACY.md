@@ -1,5 +1,7 @@
 # Privacy & security
 
+Vibed by [@0xVerso](https://x.com/0xVerso)
+
 Pulse Signals is an independent extension for Axiom. You can [try the simulator](https://versoxbt.github.io/pulse-signals/) without installing it or signing in. The demo uses fictional tokens, wallet names and trade amounts. It does not run the tracker, connect to Axiom, read your extension storage or ask to connect a wallet. GitHub Pages serves the page and its assets.
 
 ## What the extension can see
@@ -35,7 +37,7 @@ This is a fixed HTTPS GET with credentials omitted, no referrer and no query str
 - **offscreen** lets Chromium play short sounds when the menu is closed.
 - **sidePanel** lets you open the optional settings panel next to Pulse.
 
-The extension does not request access to all sites, browser history, cookies or wallet extensions. The runtime art and audio are bundled. Opening a link to GitHub or Axiom is normal browser navigation.
+The extension does not request access to all sites, browser history, cookies or wallet extensions. The runtime art and audio are bundled. Opening a link to GitHub, Axiom or the author's X profile is normal browser navigation. The author credit is a plain link. No social widgets or tracking scripts load with it.
 
 ## Inspect the implementation
 

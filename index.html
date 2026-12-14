@@ -6,6 +6,8 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; script-src 'self'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
   <title>Pulse Signals · Try wallet alerts for Axiom</title>
+  <meta name="author" content="Vibed by @0xVerso">
+  <meta name="twitter:creator" content="@0xVerso">
   <meta name="description" content="Try buy and sell alerts on a simulated Axiom Pulse feed. Choose from 28 effects. No login, installation or wallet needed.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://versoxbt.github.io/pulse-signals/">
@@ -19,15 +21,15 @@
   <link rel="icon" href="extension/icons/brand.svg">
   <link rel="stylesheet" href="extension/signal.css">
   <link rel="stylesheet" href="extension/cards.css">
-  <link rel="stylesheet" href="demo/demo.css?v=2">
-  <script defer src="extension/settings.js?v=2"></script>
+  <link rel="stylesheet" href="demo/demo.css?v=3">
+  <script defer src="extension/settings.js?v=3"></script>
   <script defer src="extension/messages.js"></script>
   <script defer src="extension/art.js"></script>
   <script defer src="extension/audio.js"></script>
   <script defer src="extension/badge.js"></script>
   <script defer src="extension/quote-icons.js"></script>
-  <script defer src="demo/feed.js"></script>
-  <script defer src="demo/demo.js?v=2"></script>
+  <script defer src="demo/feed.js?v=3"></script>
+  <script defer src="demo/demo.js?v=3"></script>
 </head>
 <body>
   <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -45,7 +47,10 @@
     <symbol id="resume-icon" viewBox="0 0 24 24"><path d="M7 4v16l12-8Z" fill="currentColor"/></symbol>
   </svg>
   <header><nav>
-    <a class="brand" href="./"><img src="extension/icons/brand.svg" alt="" width="34" height="34">Pulse Signals</a>
+    <div class="wordmark">
+      <a class="brand" href="./"><img src="extension/icons/brand.svg" alt="" width="36" height="36">Pulse Signals</a>
+      <a class="credit" href="https://x.com/0xVerso" target="_blank" rel="noopener noreferrer">Vibed by <strong>@0xVerso</strong></a>
+    </div>
     <a class="nav-privacy" href="#privacy">Privacy</a>
     <a href="https://github.com/VersoXBT/pulse-signals" class="source">GitHub <svg><use href="#arrow"/></svg></a>
     <a class="get" href="#install"><svg><use href="#download"/></svg>Get extension</a>
@@ -71,7 +76,7 @@
             <span title="The first launch after a repeat appears"><span data-apfx-mark="original" aria-hidden="true"><i></i></span>Original</span>
             <span title="A repeat launch. Icons show the change in quote asset."><span data-apfx-mark="vamp" aria-hidden="true"><i></i></span>Vamp</span>
           </div>
-          <span id="result">Select a card to try an alert.</span>
+          <span id="result" aria-atomic="true">Select a card to try an alert.</span>
         </div>
       </section>
       <section class="panel controls" aria-label="Alert controls">
@@ -99,7 +104,13 @@
             <label for="duration">Duration <output for="duration" id="duration-value">2 s</output></label>
             <input id="duration" type="range" min="0.5" max="3" step="0.1" value="2">
           </div>
-          <button type="button" class="play" id="play"><svg><use href="#replay"/></svg><span>Play buy alert</span></button>
+          <div class="play-control">
+            <p class="motion-note" id="motion-note">Reduced motion is on. Play runs one animation.</p>
+            <button type="button" class="play" id="play" aria-controls="rows">
+              <svg aria-hidden="true"><use href="#replay"/></svg><span id="play-label">Play buy alert</span>
+              <span id="play-progress" aria-hidden="true"></span>
+            </button>
+          </div>
         </div>
       </section>
     </div>
@@ -124,6 +135,10 @@
       <a href="https://github.com/VersoXBT/pulse-signals/blob/main/PRIVACY.md">Read the full policy <svg><use href="#arrow"/></svg></a>
     </section>
   </main>
-  <footer><span>Pulse Signals is independent of Axiom.</span><a href="https://github.com/VersoXBT/pulse-signals/issues">Give feedback <svg><use href="#arrow"/></svg></a></footer>
+  <footer>
+    <span>Pulse Signals is independent of Axiom.</span>
+    <a class="credit" href="https://x.com/0xVerso" target="_blank" rel="noopener noreferrer">Vibed by <strong>@0xVerso</strong></a>
+    <a href="https://github.com/VersoXBT/pulse-signals/issues">Give feedback <svg><use href="#arrow"/></svg></a>
+  </footer>
 </body>
 </html>
