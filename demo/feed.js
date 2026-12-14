@@ -25,7 +25,7 @@ function createDemoFeed(onTrade) {
   ];
   const cards = [];
   let generation = 0, asset = 0, step = 0, countdown = 4;
-  let paused = reduced.matches, inView = true, timer;
+  let paused = reduced.matches, inView = true, timer, awaitingPreview = false;
   let selected, traderOffset = 0;
 
   function mark(card, kind, flip = false) {
@@ -134,7 +134,7 @@ function createDemoFeed(onTrade) {
       card.series.push(card.series.at(-1) + Math.sin(t * 3.8) * 2.6 + Math.cos(t * 1.2) * 1.8);
       drawPrice(card);
     }
-    if (--countdown > 0) return;
+    if (awaitingPreview || --countdown > 0) return;
     countdown = 4;
     // Two new launches and one repeat per cycle keep all three marks in view.
     const repeat = step % 3 === 0;
@@ -170,14 +170,17 @@ function createDemoFeed(onTrade) {
   }).observe(rows);
   sync();
 
-  function hold() {
+  function ready() {
+    awaitingPreview = false;
     countdown = 7;
   }
 
   return {
-    hold,
+    ready,
     select(manual, replay) {
-      if (manual) hold();
+      // Keep the target in place while a manual preview is still loading.
+      // Prices and launch ages continue to advance.
+      awaitingPreview = manual;
       if (replay) traderOffset = (traderOffset + 1) % traders.length;
       for (const card of cards) card.row.setAttribute("aria-pressed", String(card === selected));
       const trader = traders[(selected.seed + step + 3 + traderOffset) % traders.length];

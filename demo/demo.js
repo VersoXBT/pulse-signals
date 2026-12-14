@@ -75,6 +75,15 @@
     result.textContent = message;
   }
 
+  async function prepare(effect) {
+    let timer;
+    try {
+      await Promise.race([PulseArt.prepare(effect), new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error("Animation timed out")), 90000);
+      })]);
+    } finally { clearTimeout(timer); }
+  }
+
   // Automatic trades alternate sides without changing the controls being edited.
   async function play({ auto, initial = false, replay = false } = {}) {
     const ticket = ++serial;
@@ -91,10 +100,27 @@
     result.setAttribute("aria-live", auto ? "off" : "polite");
     delete result.dataset.error;
     if (replay) {
+      reveal(token.row);
       button.dataset.state = "loading";
       label.textContent = "Loading · " + token.ticker;
     }
-    try { await PulseArt.prepare(effect); }
+    // On a slow connection show the trade without waiting for the illustration.
+    // Only the most recent request may replace it or change the feed's hold.
+    const pending = setTimeout(() => {
+      if (ticket !== serial || !token.row.isConnected) return;
+      previous?.remove();
+      const interim = PulseSettings.read({ [action + ".effect"]: "echo", showAmount: true });
+      previous = PulseBadge.layer(trade, interim, { sample: true, still: true });
+      previous.setAttribute("data-still", "");
+      previous.setAttribute("data-pending", "");
+      token.row.append(previous);
+      result.textContent = "Loading " + title(effect) + " · " + token.ticker;
+      if (!auto) {
+        button.dataset.state = "loading";
+        label.textContent = "Loading · " + token.ticker;
+      }
+    }, 140);
+    try { await prepare(effect); }
     catch {
       if (ticket === serial) {
         previous?.remove();
@@ -102,12 +128,14 @@
         report("Animation unavailable. Press Play to retry.");
       }
       return;
+    } finally {
+      clearTimeout(pending);
+      if (!auto && ticket === serial) feed.ready();
     }
     if (ticket !== serial || !token.row.isConnected) return;
-    if (!auto) feed.hold();
+    resetButton();
     previous?.remove();
     if (replay) {
-      reveal(token.row);
       button.dataset.state = action;
       label.textContent = "Playing " + action + " · " + token.ticker;
       progress = el("play-progress").animate(

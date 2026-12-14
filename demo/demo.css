@@ -96,6 +96,8 @@ select:hover,.combo button:hover{background:#212b44;border-color:#556692}
 .slider input::-moz-range-progress{height:4px;background:#667fff}
 .play{height:44px;font-size:15px;position:relative;overflow:hidden;width:100%}
 .play:active{filter:brightness(.93)}
+.play[data-state=loading]{background:#263b73;border-color:#587aff;color:#e3eaff}
+[data-pending] .apfx-chip{border-style:dashed!important}
 .play[data-state=buy]{background:#12443e;border-color:#288a79;color:#8effdb;--progress:var(--mint)}
 .play[data-state=sell]{background:#471f33;border-color:#a34b6e;color:#ffb5c7;--progress:var(--pink)}
 #play-progress{position:absolute;inset:auto 0 0;height:3px;transform:scaleX(0);transform-origin:left;background:var(--progress)}

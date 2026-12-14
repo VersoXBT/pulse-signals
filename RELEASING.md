@@ -11,3 +11,7 @@ The extension reads the latest stable GitHub release. A push to the default bran
 5. Check the [latest release endpoint](https://api.github.com/repos/VersoXBT/pulse-signals/releases/latest) and the [demo download](https://versoxbt.github.io/pulse-signals/). In the previous public version, use **Help → Updates → Check now** and confirm the notice. In the current build confirm **Up to date**.
 
 Automatic checks can take a day while the browser is in use. Users install updates manually. Publish a higher version for corrections. Avoid replacing a published ZIP in place.
+
+## Demo assets
+
+The site uses small, silent VP9 clips with transparency. The extension ZIP contains the original sprite sheets. If the illustrations change, run `python tools/demo_media.py` with FFmpeg and libvpx available, then check the sample frames in `demo/motion.js`. Keep the original sheets available as a fallback for browsers without compatible video decoding. Test a slow first download and confirm that a manual preview stays on its card until the selected effect plays.
