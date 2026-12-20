@@ -18,7 +18,21 @@
   const normalize = (address, chain) => chain === "base" ? "0x" + address.replace(/^0x/i, "").toLowerCase() : address;
   const listRoute = /^https:\/\/(sol|base)-api\d+\.axiom\.trade\/tracked-wallets(?:\?[^#]*)?$/;
   const editRoute = /^https:\/\/(?:(sol|base)-)?api\d*\.axiom\.trade\/(?:add|update|remove|delete|import)-tracked-wallets?(?:-v\d+)?(?:\?[^#]*)?$/;
-  let transport = "";
+  const liveSources = { worker: null, socket: null };
+  const feedSource = () => liveSources.worker ? "worker" : liveSources.socket ? "socket" : "";
+
+  // A replacement can open before the previous connection finishes closing.
+  // Keep just its identity, without holding a port or socket open.
+  function watchSource(kind) {
+    const id = Symbol(kind);
+    return open => {
+      if (!open && liveSources[kind] !== id) return;
+      if (open && liveSources[kind] === id) return;
+      const previous = feedSource();
+      liveSources[kind] = open ? id : null;
+      if (lists.size && previous !== feedSource()) announce();
+    };
+  }
 
   // The two content scripts meet at document_start. Reply synchronously on a
   // detached node, only when Wallet List needs a new snapshot. Never expose the
@@ -39,7 +53,7 @@
   }, { once: true });
 
   function announce() {
-    const state = { source: transport, chains: [...lists].map(([chain, list]) => ({
+    const state = { source: feedSource(), chains: [...lists].map(([chain, list]) => ({
       chain, count: list.wallets?.size ?? null, error: list.error
     })) };
     document.dispatchEvent(new CustomEvent(STATE, { detail: JSON.stringify(state) }));
@@ -287,22 +301,37 @@
       listenToBootList(worker.port);
       return;
     }
-    if (name !== "eucalyptus-unified" || !isSiteWorker(args[0], "/workers/eucalyptus-unified.shared-worker.v1.js", "EUCALYPTUS_UNIFIED")) return;
+    // Axiom scopes the tracker worker to the current frontend deployment.
+    // Older builds still use the bare name. Always verify the script as well.
+    const tracker = "eucalyptus-unified";
+    const build = window.__AXIOM_DPL_ID__;
+    const scoped = typeof build === "string" && build.length > 0 && name === tracker + "@" + build;
+    if (name !== tracker && !scoped) return;
+    if (!isSiteWorker(args[0], "/workers/eucalyptus-unified.shared-worker.v1.js", "EUCALYPTUS_UNIFIED")) return;
+    const connected = watchSource("worker");
     worker.port.addEventListener("message", event => {
-      if (lists.size && event.data?.kind === "frame") acceptFrame(event.data.text);
+      const message = event.data;
+      if (message?.kind === "status") {
+        connected(message.state === "open");
+      } else if (message?.kind === "frame") {
+        connected(true); // Earlier builds can send a frame before any status.
+        if (lists.size) acceptFrame(message.text);
+      }
     });
-    transport = "worker";
-    if (lists.size) announce();
+    worker.port.addEventListener("close", () => connected(false));
+    worker.addEventListener("error", () => connected(false));
   }
 
   function listenToSocket(socket) {
     const url = new URL(socket.url);
     if (url.origin !== "wss://eucalyptus-unified.axiom.trade" || url.pathname !== "/ws") return;
+    const connected = watchSource("socket");
+    socket.addEventListener("open", () => connected(true));
+    socket.addEventListener("close", () => connected(false));
+    socket.addEventListener("error", () => connected(false));
     socket.addEventListener("message", event => {
       if (lists.size) acceptFrame(event.data);
     });
-    transport = "socket";
-    if (lists.size) announce();
   }
 
   function observeConstructor(name, attach) {
