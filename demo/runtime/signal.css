@@ -1,0 +1,517 @@
+/* Keep the whole effect click-through, including text and ornaments on the card. */
+[data-apfx-overlay], [data-apfx-overlay] * {
+  pointer-events: none !important;
+  user-select: none !important;
+  box-sizing: border-box !important;
+}
+[data-apfx-overlay] {
+  --apfx-accent: #65ecaa;
+  --apfx-bright: #9cffe2;
+  --apfx-tint: 38 226 164;
+  --apfx-dir: 1;
+  --apfx-enter: apfx-rise;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 31 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  isolation: isolate;
+  container: apfx-stage / size;
+}
+[data-apfx-overlay][data-side="sell"] {
+  --apfx-accent: #ff777f;
+  --apfx-bright: #ffb49a;
+  --apfx-tint: 255 62 100;
+  --apfx-dir: -1;
+}
+[data-apfx-overlay][data-apfx-dev-trade][data-side="buy"] {
+  --apfx-accent: #60caff;
+  --apfx-bright: #baefff;
+  --apfx-tint: 42 175 255;
+  --apfx-sheet-color: hue-rotate(47deg) brightness(1.04);
+}
+[data-apfx-overlay][data-apfx-dev-trade][data-side="sell"] {
+  --apfx-accent: #ffa34d;
+  --apfx-bright: #ffda96;
+  --apfx-tint: 255 132 34;
+  --apfx-sheet-color: hue-rotate(58deg) brightness(1.5);
+}
+/* The ornaments and label move together. Container units let each
+   card resolve its own safe travel without a JS layout read on a live trade. */
+.apfx-scene {
+  --apfx-s: var(--apfx-zoom);
+  --apfx-room-x: max(0px, 50cqw - 50% * var(--apfx-s) - 6px);
+  --apfx-room-y: max(0px, 50cqh - 50% * var(--apfx-s) - 3px);
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  max-width: calc((100% - 12px) / var(--apfx-s)) !important;
+  min-width: 0 !important;
+  flex: none !important;
+  transform: translate(calc(var(--apfx-x) * var(--apfx-room-x)),
+      calc(var(--apfx-y) * var(--apfx-room-y)))
+    scale(var(--apfx-s)) !important;
+}
+.apfx-dock {
+  position: relative !important;
+  display: inline-flex !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  z-index: 1 !important;
+}
+.apfx-chip {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  padding: 3px 12px 3px 3px !important;
+  border: 1px solid transparent !important;
+  border-radius: 30px !important;
+  background:
+    linear-gradient(115deg, rgb(var(--apfx-tint) / .16), transparent 68%) padding-box,
+    linear-gradient(#1b2331, #0b101a 92%) padding-box,
+    linear-gradient(135deg, var(--apfx-bright), rgb(var(--apfx-tint) / .78) 27%, #61717d 63%, var(--apfx-accent)) border-box !important;
+  box-shadow: 0 2px 6px #030510d9, 0 0 0 1px #050b16cf, 0 0 15px rgb(var(--apfx-tint) / .25),
+              inset 0 1px 0 #ffffff17 !important;
+  color: #f9fcff !important;
+  font: 650 13px/1.1 Inter, "Segoe UI", sans-serif !important;
+  white-space: nowrap !important;
+  animation: var(--apfx-enter) var(--apfx-duration) cubic-bezier(.22,.74,.28,1) both !important;
+}
+.apfx-chip:has(> :only-child) { padding: 2px !important; }
+/* A single glint travels along the glass. Its direction follows the trade.
+   The inner mask keeps the name, avatar and amount at full contrast. */
+.apfx-chip::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+  mask-composite: exclude;
+  background: linear-gradient(108deg,transparent 37%,var(--apfx-bright) 46%,#fff 50%,transparent 60%) 100% 0 / 300% 100%;
+  scale: var(--apfx-dir) 1;
+  animation: apfx-polish var(--apfx-duration) ease-in-out both;
+}
+@keyframes apfx-polish {
+  0%,8% { opacity: 0; background-position: 100% 0; }
+  15%,45% { opacity: 1; }
+  60%,100% { opacity: 0; background-position: 0 0; }
+}
+.apfx-avatar {
+  position: relative !important;
+  display: grid !important;
+  flex: none !important;
+  place-items: center !important;
+  width: 31px !important;
+  height: 31px !important;
+  border: 2px solid var(--apfx-accent) !important;
+  border-radius: 50% !important;
+  color: var(--apfx-accent) !important;
+  background: radial-gradient(circle at 50% 10%, rgb(var(--apfx-tint) / .26), transparent 78%), #09121c !important;
+  box-shadow: inset 0 0 0 1px #0e1621, 0 0 7px rgb(var(--apfx-tint) / .28);
+  font-size: 16px !important;
+  line-height: 1 !important;
+}
+[data-apfx-group] .apfx-avatar:not([data-fallback]) {
+  background: radial-gradient(circle at 50% 30%, #e1f3ff, #90bdff 65%, #536caa) !important;
+}
+.apfx-avatar[data-portrait], .wallet-avatar[data-portrait] {
+  background: #101626 var(--apfx-portrait) padding-box !important;
+  font-size: 0 !important;
+}
+.apfx-avatar[data-fallback] {
+  font-size: 0 !important;
+}
+/* Mirror the lower direction mark without moving the avatar or label. */
+[data-apfx-overlay] .apfx-avatar > .ps-kol-platform {
+  position: absolute !important;
+  top: -4px !important;
+  right: -5px !important;
+  z-index: 1;
+  box-shadow: 0 0 0 1px #0b111e;
+}
+/* Direction B. Keep the tracked emoji and reserve a small corner for the mark. */
+[data-apfx-overlay] .apfx-avatar::after {
+  content: ""; position: absolute; width: 14px; height: 13px;
+  background: var(--apfx-accent); clip-path: polygon(50% 0,100% 100%,0 100%);
+  scale: 1 var(--apfx-dir);
+}
+[data-apfx-overlay] .apfx-avatar:not([data-fallback])::before {
+  content: ""; position: absolute; right: -5px; bottom: -4px; width: 14px; height: 14px;
+  background: #0b111e; border-radius: 50%; box-shadow: 0 0 0 1px #101626;
+}
+[data-apfx-overlay] .apfx-avatar:not([data-fallback])::after {
+  width: 8px; height: 7px; right: -2px; bottom: -.5px;
+}
+/* Keep the amount visible before trimming it on compact test rows. */
+.apfx-name { min-width: 0; flex: 1 1 0px; overflow: hidden; text-overflow: ellipsis; unicode-bidi: isolate; }
+.apfx-amount { min-width: 0; flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; color: var(--apfx-accent); font-variant-numeric: tabular-nums; }
+.apfx-amount > svg.apfx-sol {
+  display: inline-block !important;
+  width: 1em !important;
+  height: .8333em !important;
+  margin-inline-start: .27em;
+  vertical-align: -.075em !important;
+  color: inherit !important;
+  fill: currentColor !important;
+  stroke: none !important;
+}
+.apfx-demo-label {
+  flex: none; border-left: 1px solid #53615d; padding-left: 7px;
+  color: #c7d4da; font: 600 10px/1 "Segoe UI", sans-serif;
+}
+
+/* Five light presets. Ornaments follow the actual chip width even in emoji-only mode. */
+.apfx-ornament, .apfx-ornament > i {
+  position: absolute !important;
+  display: block !important;
+  color: var(--apfx-accent);
+  animation: apfx-fade var(--apfx-duration) ease-in-out both;
+}
+.apfx-ornament { inset: 0; }
+.apfx-ornament::after {
+  content: "";
+  position: absolute;
+  inset: -14px -26px;
+  background: radial-gradient(ellipse, rgb(var(--apfx-tint) / .31), transparent 68%);
+  animation: apfx-breathe var(--apfx-duration) ease-out both;
+}
+@keyframes apfx-breathe {
+  0% { opacity: .15; transform: scale(.65,.46); }
+  24% { opacity: 1; transform: scale(1.13,1.15); }
+  80%,100% { opacity: 0; transform: scale(1.34,1.5); }
+}
+[data-effect="rise"] .apfx-ornament { transform: scaleY(var(--apfx-dir)); }
+[data-effect="rise"] .apfx-ornament > i:nth-child(-n+2) {
+  inset: 35% -21% -12%;
+  border-radius: 50%;
+  border: 1.5px solid var(--apfx-accent);
+  background: linear-gradient(transparent, rgb(var(--apfx-tint) / .18));
+  box-shadow: 0 1px 8px rgb(var(--apfx-tint) / .65);
+  animation-name: apfx-lift;
+}
+[data-effect="rise"] .apfx-ornament > i:nth-child(2) { animation-name: apfx-lift-tail; }
+[data-effect="rise"] .apfx-ornament > i:nth-child(n+3) {
+  left: -12px; top: 50%; width: 3px; height: 3px; border-radius: 50%;
+  background: var(--apfx-bright);
+  box-shadow: 16px -16px 0 currentColor, -7px 12px 0 currentColor, 6px 21px 0 currentColor,
+              28px -17px 0 -1px #fff, 0 0 5px 1px currentColor;
+  animation-name: apfx-drift;
+}
+[data-effect="rise"] .apfx-ornament > i:last-child { left: auto; right: -9px; top: 38%; scale: -1 1; }
+[data-effect="rise"] .apfx-ornament::before {
+  content: "";
+  position: absolute;
+  inset: -19px 8% 30%;
+  background: repeating-linear-gradient(90deg,transparent 0 11%,currentColor 11% 12%);
+  mask-image: linear-gradient(transparent,white 73%,transparent);
+  animation: apfx-beams var(--apfx-duration) ease-out both;
+}
+@keyframes apfx-beams {
+  0% { opacity: 0; transform: translateY(17px) scale(.8,.3); }
+  16% { opacity: .59; }
+  57%,100% { opacity: 0; transform: translateY(-17px) scale(1.23,1.1); }
+}
+[data-apfx-overlay][data-effect="fade"] { --apfx-enter: apfx-fade; }
+[data-effect="fade"] .apfx-ornament {
+  inset: -24px -60px;
+  background: radial-gradient(ellipse, rgb(var(--apfx-tint) / .46), transparent 69%);
+}
+[data-effect="fade"] .apfx-ornament > i:nth-child(-n+2) {
+  width: 65%; top: 27%; height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor 32%, white, currentColor 70%, transparent);
+  animation-name: apfx-sheen;
+}
+[data-effect="fade"] .apfx-ornament > i:nth-child(2) { top: 73%; right: 0; scale: -1 1; }
+[data-effect="fade"] .apfx-ornament > i:nth-child(n+3) {
+  width: 12px; height: 14px; top: calc(27% - 7px); left: 30%;
+  clip-path: polygon(50% 0,58% 40%,100% 50%,58% 59%,50% 100%,41% 59%,0 50%,41% 40%);
+  background: #e6fff6; animation-name: apfx-spark;
+}
+[data-effect="fade"] .apfx-ornament > i:last-child { top: calc(73% - 7px); left: 70%; }
+[data-effect="fade"] .apfx-ornament > i:nth-child(3) { left: 17%; top: 21%; }
+[data-effect="fade"] .apfx-ornament > i:last-child { left: 78%; top: 64%; }
+[data-apfx-overlay][data-effect="slide"] { --apfx-enter: apfx-slide; }
+[data-effect="slide"] .apfx-ornament { transform: scaleX(var(--apfx-dir)); }
+[data-effect="slide"] .apfx-ornament > i {
+  right: 80%; height: 2px; width: 101px; top: 24%;
+  background: linear-gradient(90deg, transparent, currentColor 57%, #fff);
+  border-radius: 50%; animation-name: apfx-trail;
+}
+[data-effect="slide"] .apfx-ornament > i:nth-child(2) { top: 48%; height: 3px; width: 134px; }
+[data-effect="slide"] .apfx-ornament > i:nth-child(3) { top: 74%; width: 84px; }
+[data-effect="slide"] .apfx-ornament > i:nth-child(2) {
+  box-shadow: -14px -4px 0 -1px currentColor, -22px 4px 0 -1px var(--apfx-bright), 0 0 7px currentColor;
+}
+[data-effect="slide"] .apfx-ornament > i:last-child {
+  right: -17px; top: 25%; height: 50%; width: 18px; background: currentColor;
+  clip-path: polygon(0 0,23% 0,60% 50%,23% 100%,0 100%,37% 50%,0 0,40% 0,65% 0,100% 50%,65% 100%,40% 100%,78% 50%,40% 0);
+  animation-name: apfx-nudge;
+}
+[data-apfx-overlay][data-effect="focus"] { --apfx-enter: apfx-focus; }
+[data-effect="focus"] .apfx-ornament { inset: -7px -10px; animation-name: apfx-lock; }
+[data-effect="focus"] .apfx-ornament > i {
+  width: 13px; height: 11px; border: 2px solid currentColor; border-width: 2px 0 0 2px;
+  border-radius: 5px 0 0; left: 0; top: 0;
+}
+[data-effect="focus"] .apfx-ornament > i:nth-child(even) { left: auto; right: 0; scale: -1 1; }
+[data-effect="focus"] .apfx-ornament > i:nth-child(n+3) { top: auto; bottom: 0; transform: scaleY(-1); }
+[data-effect="focus"] .apfx-ornament::before {
+  content: ""; position: absolute; top: -3px; height: 120%; width: 2px;
+  background: currentColor; box-shadow: 0 0 9px currentColor; animation: apfx-scan var(--apfx-duration) ease both;
+}
+[data-effect="focus"] .apfx-ornament::after {
+  inset: 0;
+  border-radius: 6px;
+  background: repeating-linear-gradient(0deg,transparent 0 5px, rgb(var(--apfx-tint) / .29) 5px 6px),
+              linear-gradient(90deg,rgb(var(--apfx-tint) / .22),transparent 30% 70%,rgb(var(--apfx-tint) / .22));
+}
+[data-apfx-overlay][data-effect="echo"] { --apfx-enter: apfx-pulse; }
+[data-effect="echo"] .apfx-ornament > i {
+  inset: 0; border: 1px solid currentColor; border-radius: 40px;
+  box-shadow: 0 0 4px rgb(var(--apfx-tint) / .52); animation-name: apfx-wave;
+}
+[data-effect="echo"] .apfx-ornament > i:nth-child(2) { inset: -5px; animation-name: apfx-wave2; }
+[data-effect="echo"] .apfx-ornament > i:nth-child(3) { inset: -11px; opacity: .4; animation-name: apfx-wave3; }
+[data-effect="echo"] .apfx-ornament > i:nth-child(-n+3)::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid var(--apfx-bright);
+  mask-image: linear-gradient(115deg,white,transparent 32% 67%,white);
+}
+[data-effect="echo"] .apfx-ornament > i:last-child {
+  inset: -3px -15px; border: 0; box-shadow: none;
+  background: radial-gradient(ellipse, rgb(var(--apfx-tint) / .36), transparent 70%);
+}
+/* During bursts one moving outline carries both Echo rings. Keep Fade's
+   two sweeping lines, with its stars and halo following the parent fade. */
+[data-apfx-busy] .apfx-chip::after,
+[data-apfx-busy][data-effect="echo"] .apfx-ornament > i:nth-child(n+2) {
+  animation: none;
+  display: none !important;
+}
+[data-apfx-busy] .apfx-ornament::after { animation: none; opacity: .44; }
+[data-apfx-busy][data-effect="echo"] .apfx-ornament > i:first-child {
+  outline: 1px solid rgb(var(--apfx-tint) / .55);
+  outline-offset: 3px;
+}
+[data-apfx-busy][data-effect="fade"] .apfx-ornament > i:nth-child(n+3) {
+  animation: none;
+  transform: scale(.68);
+}
+@keyframes apfx-rise {
+  0% { opacity: 0; transform: translateY(calc(21px * var(--apfx-dir))) scale(.88); }
+  16% { opacity: 1; transform: translateY(calc(-3px * var(--apfx-dir))) scale(1.02); }
+  25%, 78% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(calc(-12px * var(--apfx-dir))) scale(.98); }
+}
+@keyframes apfx-fade { 0%,100% { opacity: 0; } 16%,77% { opacity: 1; } }
+@keyframes apfx-lift {
+  0% { opacity: 0; transform: translateY(11px) scale(.5); }
+  20% { opacity: .94; }
+  76%,100% { opacity: 0; transform: translateY(-18px) scale(1.3); }
+}
+@keyframes apfx-lift-tail {
+  0%,12% { opacity: 0; transform: translateY(13px) scale(.56); }
+  32% { opacity: .65; }
+  86%,100% { opacity: 0; transform: translateY(-7px) scale(1.1); }
+}
+@keyframes apfx-drift {
+  0% { opacity: 0; transform: translateY(23px); }
+  21%,54% { opacity: 1; }
+  91%,100% { opacity: 0; transform: translateY(-24px); }
+}
+@keyframes apfx-sheen { from { transform: translateX(-22%); } to { transform: translateX(77%); } }
+@keyframes apfx-spark { 0%,100% { transform: scale(0); } 36% { transform: rotate(95deg) scale(1); } 65% { transform: rotate(170deg) scale(.54); } }
+@keyframes apfx-slide {
+  0% { opacity: 0; transform: translateX(calc(-81px * var(--apfx-dir))) skewX(-11deg); }
+  14% { opacity: 1; transform: translateX(calc(5px * var(--apfx-dir))); }
+  22%,79% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateX(calc(54px * var(--apfx-dir))); }
+}
+@keyframes apfx-trail {
+  0% { transform: translateX(-60%) scaleX(.24); }
+  18% { opacity: 1; transform: none; }
+  65%,100% { opacity: 0; transform: translateX(65%) scaleX(.15); }
+}
+@keyframes apfx-nudge { from { transform: translateX(-25px); } to { transform: translateX(14px); } }
+@keyframes apfx-focus {
+  0% { opacity: 0; transform: scale(.64); }
+  16% { opacity: 1; transform: scale(1.06); }
+  25%,80% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: scale(.86); }
+}
+@keyframes apfx-lock {
+  0%,100% { opacity: 0; transform: scale(1.55); }
+  19%,72% { opacity: 1; transform: none; }
+}
+@keyframes apfx-scan { 0% { left: 0; opacity: 0; } 20%,49% { opacity: 1; } 70%,100% { left: 100%; opacity: 0; } }
+@keyframes apfx-pulse {
+  0%,100% { opacity: 0; transform: scale(.94); }
+  14%,75% { opacity: 1; transform: none; }
+  43% { transform: scale(1.035); }
+}
+@keyframes apfx-wave { 0% { transform: scale(.8); } 67%,100% { opacity: 0; transform: scale(1.82,2.38); } }
+@keyframes apfx-wave2 { 0%,12% { opacity: 0; transform: scale(.68); } 28% { opacity: .85; } 82%,100% { opacity: 0; transform: scale(1.59,1.97); } }
+@keyframes apfx-wave3 { 0%,32% { opacity: 0; transform: scale(.62); } 44% { opacity: .75; } 100% { opacity: 0; transform: scale(1.5,1.6); } }
+
+
+@container apfx-stage (max-width: 320px) {
+  [data-apfx-demo] .apfx-chip { gap: 5px !important; padding-right: 7px !important; }
+}
+@container apfx-stage (max-height: 72px) {
+  .apfx-scene { --apfx-s: min(var(--apfx-zoom), 1.35); }
+}
+@container apfx-stage (max-height: 57px) {
+  .apfx-scene { --apfx-s: min(var(--apfx-zoom), 1.12); }
+}
+@container apfx-stage (max-height: 47px) {
+  .apfx-scene { --apfx-s: min(var(--apfx-zoom), 1); }
+}
+[data-apfx-overlay][data-apfx-reduced] .apfx-chip { animation-name: apfx-fade !important; }
+[data-apfx-overlay]:is([data-apfx-reduced],[data-still]) .apfx-chip::after,
+[data-apfx-overlay]:is([data-apfx-reduced],[data-still]) .apfx-ornament::after,
+[data-apfx-overlay]:is([data-apfx-reduced],[data-still])[data-effect="rise"] .apfx-ornament::before {
+  animation: none !important;
+  display: none;
+}
+[data-apfx-overlay]:is([data-apfx-reduced],[data-still]) .apfx-ornament,
+[data-apfx-overlay]:is([data-apfx-reduced],[data-still]) .apfx-ornament::before,
+[data-apfx-overlay]:is([data-apfx-reduced],[data-still]) .apfx-ornament > i,
+[data-apfx-overlay][data-still] .apfx-chip { animation: none !important; }
+[data-apfx-overlay]:is([data-apfx-reduced],[data-still]) .apfx-ornament { opacity: .7; }
+[data-apfx-overlay]:is([data-apfx-reduced],[data-still])[data-effect="rise"] .apfx-ornament > i:nth-child(2) { transform: translateY(6px) scaleX(.78); }
+[data-apfx-overlay]:is([data-apfx-reduced],[data-still])[data-effect="focus"] .apfx-ornament::before { display: none; }
+
+/* Motion studies. All four use the same anchor and clipping as the wallet.
+   Raster sequences are baked once during development, with no live JS frame loop. */
+[data-apfx-overlay]:has(.apfx-motion) { --apfx-enter: apfx-arrive; }
+@keyframes apfx-arrive {
+  0% { opacity: 0; transform: translateY(calc(7px * var(--apfx-dir))) scale(.965); }
+  11%, 79% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(calc(-3px * var(--apfx-dir))); }
+}
+[data-apfx-overlay] .apfx-motion,
+[data-apfx-overlay] .apfx-motion > i {
+  display: block !important;
+  position: absolute !important;
+  pointer-events: none !important;
+}
+[data-apfx-overlay] .apfx-motion { inset: 0; }
+[data-apfx-overlay]:is([data-effect="spill"],[data-effect="scatter"]) .apfx-motion {
+  /* Reuse the existing WebP frames. Only tint the particles, never the avatar. */
+  filter: var(--apfx-sheet-color, none);
+  inset: 50% auto auto 50%;
+  width: min(450px, 110cqw);
+  height: min(125px, 35cqw);
+  translate: -50% -50%;
+  background-repeat: no-repeat;
+  background-size: 600% 500%;
+  background-position: 40% 25%;
+  animation: apfx-sheet calc(var(--apfx-duration) * .73) steps(1,end) both;
+}
+@keyframes apfx-sheet {
+  0% { background-position: 0% 0%; }
+  3.33% { background-position: 20% 0%; }
+  6.67% { background-position: 40% 0%; }
+  10% { background-position: 60% 0%; }
+  13.33% { background-position: 80% 0%; }
+  16.67% { background-position: 100% 0%; }
+  20% { background-position: 0% 25%; }
+  23.33% { background-position: 20% 25%; }
+  26.67% { background-position: 40% 25%; }
+  30% { background-position: 60% 25%; }
+  33.33% { background-position: 80% 25%; }
+  36.67% { background-position: 100% 25%; }
+  40% { background-position: 0% 50%; }
+  43.33% { background-position: 20% 50%; }
+  46.67% { background-position: 40% 50%; }
+  50% { background-position: 60% 50%; }
+  53.33% { background-position: 80% 50%; }
+  56.67% { background-position: 100% 50%; }
+  60% { background-position: 0% 75%; }
+  63.33% { background-position: 20% 75%; }
+  66.67% { background-position: 40% 75%; }
+  70% { background-position: 60% 75%; }
+  73.33% { background-position: 80% 75%; }
+  76.67% { background-position: 100% 75%; }
+  80% { background-position: 0% 100%; }
+  83.33% { background-position: 20% 100%; }
+  86.67% { background-position: 40% 100%; }
+  90% { background-position: 60% 100%; }
+  93.33% { background-position: 80% 100%; }
+  96.67% { background-position: 100% 100%; }
+  100% { visibility: hidden; }
+}
+/* Paired edge glints travel in opposite directions for buys and sells. */
+[data-apfx-overlay][data-effect="edge"] .apfx-motion {
+  inset: -4px -5px; border-radius: 40px; scale: var(--apfx-dir) 1;
+  background: radial-gradient(ellipse, rgb(var(--apfx-tint) / .25), transparent 70%);
+  animation: apfx-fade calc(var(--apfx-duration) * .64) both;
+}
+[data-apfx-overlay][data-effect="edge"] .apfx-motion::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
+  mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+  mask-composite: exclude;
+  background: linear-gradient(134deg,transparent 31%,var(--apfx-accent) 45%,white 49%,transparent 58%) 65% 0 / 320% 100%;
+  animation: apfx-rim calc(var(--apfx-duration) * .55) ease-in-out both;
+}
+[data-apfx-overlay][data-effect="edge"] .apfx-motion > i {
+  height: 9px; width: 154px; left: 47%; top: -4px;
+  background:
+    radial-gradient(ellipse 6px 3px at 65% 50%,white,transparent),
+    radial-gradient(ellipse 37px 2px at 65% 50%,#e0fffb,transparent),
+    radial-gradient(ellipse 82px 4px at 58% 50%,var(--apfx-accent),transparent);
+  filter: drop-shadow(0 0 3px var(--apfx-accent));
+  animation: apfx-strip calc(var(--apfx-duration) * .53) ease-in-out both;
+}
+[data-apfx-overlay][data-effect="edge"] .apfx-motion > i + i {
+  left: 14%; top: calc(100% - 5px);
+  animation-delay: calc(var(--apfx-duration) * .042);
+}
+@keyframes apfx-rim { from { background-position: 105% 0; } to { background-position: -10% 0; } }
+@keyframes apfx-strip {
+  0% { opacity: 0; transform: translateX(-245px); }
+  24%, 65% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(67px); }
+}
+/* Hollow refractive edge. The mask leaves card text in the centre untouched. */
+[data-apfx-overlay][data-effect="wave"] .apfx-motion {
+  inset: 50% auto auto 50%; translate: -50% -50%;
+  width: min(344px, 93cqw); height: min(105px, 31cqw);
+}
+[data-apfx-overlay][data-effect="wave"] .apfx-motion > i {
+  inset: 0; border-radius: 50%;
+  border: 1px solid rgb(var(--apfx-tint) / .5);
+  background:
+    conic-gradient(from 12deg, transparent, var(--apfx-bright) 14%, transparent 29%,#dbfaff99 47%,transparent 58%,var(--apfx-accent) 72%,transparent 83%),
+    radial-gradient(ellipse closest-side, transparent 65%, #0004 81%, rgb(var(--apfx-tint) / .36) 95%, transparent);
+  background-blend-mode: soft-light;
+  box-shadow: 0 0 9px rgb(var(--apfx-tint) / .38), inset 0 0 5px #c1fbff7a;
+  mask-image: radial-gradient(ellipse closest-side, transparent 77%, #0002 85%, #0009 95%, #000 99%);
+  backdrop-filter: brightness(1.33) saturate(1.35) blur(1.3px);
+  animation: apfx-lens calc(var(--apfx-duration) * .66) cubic-bezier(.17,.48,.28,1) both;
+}
+[data-apfx-overlay][data-effect="wave"] .apfx-motion > i + i {
+  inset: 9% 10%; opacity: .6; rotate: 2deg;
+  animation-delay: calc(var(--apfx-duration) * .061);
+}
+@keyframes apfx-lens {
+  0% { opacity: 0; transform: scale(.18,.12); }
+  16% { opacity: .9; }
+  49% { opacity: .83; }
+  100% { opacity: 0; transform: scale(1.26,1.23); }
+}
+[data-apfx-overlay][data-still] .apfx-motion,
+[data-apfx-overlay][data-still] .apfx-motion::before,
+[data-apfx-overlay][data-still] .apfx-motion > i { animation: none !important; }
+[data-apfx-overlay][data-still][data-effect="wave"] .apfx-motion { scale: .8; }
+[data-apfx-overlay][data-still][data-effect="edge"] .apfx-motion > i { transform: translateX(-78px); }
